@@ -21,3 +21,11 @@ We ran three trials per method in the same VirtualBox and Docker environment, wi
 | Native | 100 | 0/3 | Not observed | 0 |
 
 Native also did not observe the target assertion failure in the first 27 attempts of any trial. The [three-thread experiment archive](rq2-reorder3-results.GlycQJ.tar.gz) contains the build log, PERIOD logs, and per-attempt Native records.
+
+## Ten-trial comparison on `reorder_3_bad` and `reorder_4_bad`
+
+We ran ten trials per method on each benchmark. PERIOD and SerialCompat detected the target assertion failure in all ten trials on both benchmarks. PERIOD first detected it at execution 6 on `reorder_3_bad` and execution 9 on `reorder_4_bad` in every trial. Native did not observe the target failure in 1,000 executions per benchmark.
+
+PERIOD and SerialCompat used a limit of 10,000 schedules per trial. Native used 100 executions per trial. Each test execution had a five-second timeout.
+
+The [ten-trial archive](rq2-reorder3-4-ten-trials.TiDBkI.tar.gz) contains the per-trial CSV summaries and raw logs for all three methods.
