@@ -96,6 +96,8 @@ The result directory contains benchmark-specific trial folders and the aggregate
 
 The raw logs and error records, when present, should be treated as the primary evidence when verifying any summary value.
 
+The current three-benchmark RQ1 results are summarized in `trial-results.csv`, `aggregate-summary.csv`, and `method-comparison.csv`. The existing `overall-comparison.csv` and `reorder_4_method-comparison.csv` are retained as separate historical comparison records. They should not be treated as replacements for the current three-benchmark aggregate. The datasets must not be merged without an explicit methodological explanation.
+
 ## 7. Limitations
 
 1. Only the three benchmarks listed in this README are summarized here; this is not a claim that every benchmark in the original paper has been reproduced.
@@ -118,26 +120,25 @@ The raw logs and error records, when present, should be treated as the primary e
 
 ## 9. Earlier Recorded Experiment: reorder_4_bad
 
-The earlier version of this README documented a separate three-trial experiment on `reorder_4_bad`. These results are retained here as historical records and are **not included** in the current 18-run RQ1 aggregate tables above.
+An earlier version of this README contained a separate three-trial
+summary for `reorder_4_bad`. Its recorded aggregate values could not
+be reconciled with the currently archived raw logs.
 
-### PERIOD (PDS)
+The currently verified three-trial records are maintained separately
+in the repository root:
 
-| Trial | Tested | Errors | Timeouts |
-|---|---:|---:|---:|
-| 1 | 100 | 11 | 1 |
-| 2 | 100 | 12 | 0 |
-| 3 | 100 | 12 | 0 |
-| Recorded average | 100 | 11.67 | 0.33 |
+- `trial-results.csv`
+- `trial-summary.csv`
+- `reorder4-period-trial01.log` through `reorder4-period-trial03.log`
+- `reorder4-serial-compat-trial01.log` through `reorder4-serial-compat-trial03.log`
 
-Recorded average elapsed time: 16.83212 seconds.
+The archived PERIOD logs report 12 error interleavings in each trial.
+The SerialCompat logs report 85, 87, and 90 error interleavings,
+with one timeout in Trial 01.
 
-### SerialCompat
+The verified mean elapsed times are 3.94950 seconds for PERIOD
+and 16.35081 seconds for SerialCompat.
 
-| Trial | Tested | Errors | Timeouts |
-|---|---:|---:|---:|
-| 1 | 384 | 90 | 0 |
-| 2 | 384 | 90 | 0 |
-| 3 | 384 | 88 | 0 |
-| Recorded average | 384 | 89.33 | 0 |
-
-These earlier results are preserved for traceability. They should be interpreted using their original experimental configuration and should not be combined with the newer `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad` aggregate statistics.
+These historical `reorder_4_bad` experiments are separate from
+the current three-benchmark RQ1 aggregate and must not be merged
+with its 18 formal runs.

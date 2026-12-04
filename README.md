@@ -65,9 +65,16 @@ Detailed results: `formal-results/WSL2/RQ1/README.md`.
 
 ### RQ2 — Bug Detection Comparison
 
-The ten-trial comparison on `reorder_3_bad` and `reorder_4_bad` records that PERIOD and SerialCompat detected the target assertion failure in all ten trials on both benchmarks. Native did not observe the target failure in 1,000 executions per benchmark.
+RQ2 contains two separately documented experiment sets on `reorder_3_bad` and `reorder_4_bad`:
 
-See `formal-results/RQ2/README.md` for the configurations and archived results.
+- Three-trial PERIOD-versus-Native experiments.
+- Ten-trial comparisons involving PERIOD, SerialCompat, and Native.
+
+In the ten-trial comparison, PERIOD and SerialCompat detected the target assertion failure in all ten trials on both benchmarks. Native did not observe the target failure within 1,000 executions per benchmark. This is a bounded experimental observation, not proof that Native can never expose the failure.
+
+The two experiment sets use their documented configurations and should not be merged as if they were identical experiments.
+
+See `formal-results/RQ2/README.md` for configurations and archived results.
 
 ### RQ3 — Runtime Overhead
 
@@ -77,6 +84,33 @@ See `formal-results/RQ2/README.md` for the configurations and archived results.
 | reorder_10_bad | 4.562 | 15.557 | 3.410x |
 
 Each mean is based on 30 subprocess timings. The timing scope and limitations are documented in `formal-results/RQ3/README.md`.
+
+### Controlled Extension — Worker Count
+
+A supplementary experiment examined PERIOD's schedule exploration
+on a shared-counter program with 2, 4, and 8 workers.
+Each worker performs two counter updates under a mutex.
+Three independent runs were conducted for each worker setting.
+
+| Workers | Schedules per run | Mean elapsed time (s) | Sample SD (s) | Total timeouts |
+|---:|---:|---:|---:|---:|
+| 2 | 26 | 1.42502 | 0.47142 | 0 |
+| 4 | 364 | 18.21780 | 4.00781 | 0 |
+| 8 | 3256 | 245.14873 | 160.90990 | 2 |
+
+All nine runs reported zero error interleavings.
+Both timeouts occurred in the second 8-worker run.
+The experiment used a separate Ubuntu 22.04.5 environment,
+with Linux kernel 6.8.0-149-generic and four visible CPUs.
+
+Increasing worker count also increases the total number of
+counter updates. These results therefore describe the tested
+program and configuration rather than isolating worker count
+as the only changing factor.
+
+The extension results are supplementary and are not merged
+with the WSL2 RQ1 benchmark measurements.
+Raw logs and per-trial data are archived in `period-extension/`.
 
 ### Interpretation
 
@@ -107,6 +141,21 @@ Upstream source commit:
 The container shares the WSL2 Linux kernel.
 
 Detailed environment information is available in `environment-container.txt`.
+
+The worker-count extension used a separate environment and must
+not be described as part of the WSL2 hardware configuration:
+
+| Item | Worker-count extension |
+|---|---|
+| Distribution | Ubuntu 22.04.5 LTS |
+| Kernel | 6.8.0-149-generic |
+| Architecture | x86_64 |
+| Visible CPUs | 4 |
+| Memory | 7.8 GiB total |
+| Docker version | 29.1.3 |
+
+See `period-extension/environment.txt` for the recorded details.
+
 
 ## 5. Benchmark and Experimental Configuration
 
@@ -281,34 +330,56 @@ SHA256 checks confirmed matching log hashes within each five-attempt schedule gr
 
 ## 9. Reproducibility and Data Organization
 
-Formal experiment logs are archived under:
+The repository organizes formal results and supplementary
+experiments as follows:
 
 ```text
 formal-results/
 ├── PERIOD/
-│   ├── trial01/run.log
-│   ├── trial02/run.log
-│   └── trial03/run.log
-│
+│   ├── trial01/
+│   ├── trial02/
+│   └── trial03/
 ├── SerialCompat/
-│   ├── trial01/run.log
-│   ├── trial02/run.log
-│   └── trial03/run.log
-│
+│   ├── trial01/
+│   ├── trial02/
+│   └── trial03/
+├── WSL2/
+│   ├── PERIOD/
+│   ├── SerialCompat/
+│   └── RQ1/
+│       ├── README.md
+│       ├── trial-results.csv
+│       ├── aggregate-summary.csv
+│       ├── method-comparison.csv
+│       ├── overall-comparison.csv
+│       ├── reorder_3/
+│       ├── reorder_5/
+│       └── reorder_10/
+├── RQ2/
+│   └── README.md and experiment archives
+├── RQ3/
+│   ├── README.md
+│   ├── batch-1/
+│   ├── batch-2/
+│   ├── batch-3/
+│   └── reorder_10_bad/
 └── reorder_4/
     ├── baselines/
-    │   ├── original/Errors/
-    │   └── new-baseline/Errors/
-    │
-    ├── replay/
-    │   ├── schedule-47.log
-    │   ├── schedule-80.log
-    │   ├── schedule-222.log
-    │   └── schedule-349.log
-    │
-    ├── baseline-comparison.md
-    └── reproduction-summary.md
+    └── replay/
+        ├── inputs/
+        ├── final/
+        ├── diagnostic/
+        ├── diagnostic-logs/
+        └── smoke-tests/
+
+period-extension/
+├── README.md
+├── environment.txt
+├── results.csv
+├── thread_scale.c
+└── formal-logs/
 ```
+
 
 Additional experiment records include:
 
@@ -324,25 +395,102 @@ The raw logs and saved error schedules are retained to support result verificati
 
 ## 10. Limitations and Future Work
 
-The current experiments have several limitations:
+The experiments provide evidence for several selected aspects of
+PERIOD, but they do not constitute a complete reproduction of the
+original paper.
 
-1. Only one benchmark, `CS.reorder_4_bad`, has been formally evaluated.
-2. The Serial implementation is an adapted compatibility version rather than the original unmodified artifact.
-3. The two runners do not necessarily use equivalent period bounds.
-4. The current repeated experiments contain three trials per method rather than the 10 invocations reported in the paper.
-5. The equivalence between error interleavings and buggy schedules remains unverified.
-6. Some saved schedules did not reproduce consistently during independent PDS replay.
-7. Further experiments are required to investigate the differences between our results and the paper.
+1. **Partial benchmark coverage:** RQ1 covers three selected
+   benchmarks, RQ2 covers two selected benchmarks, and RQ3
+   measures runtime overhead on two selected benchmarks.
+   The full benchmark set in the original paper has not been
+   reproduced.
 
-Future work will focus on additional benchmark validation, further investigation of replay stability, and the controlled extension experiment.
+2. **SerialCompat implementation:** SerialCompat is an adapted
+   compatibility implementation rather than an unmodified
+   execution of the original Serial artifact. Its equivalence
+   to the original experimental setup has not been fully established.
+
+3. **Different search bounds:** The PERIOD and SerialCompat
+   runners translate depth arguments into period bounds differently.
+   Identical command-line depth values do not necessarily represent
+   equivalent search spaces.
+
+4. **Limited repetitions:** The current RQ1 repeated benchmark
+   experiments contain three independent trials per method and
+   benchmark. These trials provide an initial repeatability check
+   but do not characterize all experimental variability.
+
+5. **Exploration-count semantics:** Exploration counts are not
+   uniform across all benchmark and method combinations.
+   Tested interleavings, rounds, schedules, and error interleavings
+   must not be treated as interchangeable measurements.
+
+6. **Bounded Native experiments:** Native did not observe the
+   target failure within the recorded execution budgets.
+   This does not prove that the failure is impossible under
+   Native execution.
+
+7. **Replay stability:** The selected reorder_4_bad replay tests
+   reproduced assertion failures for schedules 47 and 80,
+   but not for schedules 222 and 349. These selected outcomes
+   do not establish an overall theoretical reproduction probability.
+
+8. **Runtime measurement scope:** RQ3 measures subprocess timing
+   according to its documented measurement procedure.
+   Its results should be interpreted with the included process
+   launch and execution overhead and the excluded measurement stages.
+
+9. **Different environments:** The WSL2 RQ1 experiments and the
+   VirtualBox-based experiments were conducted in different
+   environments. Their absolute runtimes should not be compared
+   as measurements from an identical machine configuration.
+
+10. **Worker-count extension:** The extension uses one
+    shared-counter program. Each worker performs two counter
+    updates, so increasing worker count also increases total work.
+    Its results cannot be generalized to arbitrary workloads or
+    interpreted as a pure worker-count effect.
+
+11. **PCT compatibility:** The recorded Pin 2.12 startup check
+    failed on the documented Linux 6.8 kernel, so this attempt
+    did not produce a valid PCT timing result.
+
+Future work should prioritize validation of the SerialCompat
+adaptation, additional independent repetitions, clearer comparison
+of search-space semantics, and extension experiments on additional
+workloads with controlled total work.
 
 ## 11. Contributions and AI Usage
 
-Individual responsibilities and contributions will be documented by the project team.
+### Individual Contributions
 
-AI assistance was used for environment troubleshooting, experimental workflow guidance, compatibility adaptation support, and documentation drafting.
+| Team Member | Student ID | Recorded Contribution |
+|---|---|---|
+| Li Mengya | 1240035896 | RQ2 experimental work and result documentation |
+| Jiao Yuhan | 1240023651 | RQ3 runtime experiments and result documentation |
+| Lin Mengyao | 1240020457 | RQ1 repeated benchmark experiments, repository documentation, and result organization |
 
-Team members remain responsible for understanding, reviewing, and validating the experimental commands, code modifications, and reported results.
+The table summarizes the main contributions recorded in the
+repository. It does not claim to be an exhaustive record of
+every collaborative task. Final contribution descriptions
+should be confirmed by all team members.
+
+### AI Usage
+
+AI assistance was used for:
+
+- Environment setup and troubleshooting.
+- Experimental workflow guidance.
+- Debugging and compatibility adaptation support.
+- Analysis and organization of experimental results.
+- Documentation drafting, review, and formatting.
+
+AI-generated suggestions are not treated as experimental evidence.
+Experimental commands, code changes, and reported results must
+be reviewed and validated by the team members.
+
+All team members remain responsible for the correctness,
+reproducibility, and final submission of the project.
 
 ## 12. Attribution and Licensing
 

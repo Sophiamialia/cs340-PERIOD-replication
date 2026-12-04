@@ -1,4 +1,4 @@
-# RQ2 — PERIOD vs. Native on `CS.reorder_4_bad`
+# RQ2 — Bug Detection Comparison on Selected SCTBench Benchmarks
 
 We compared PERIOD with Native execution on one SCTBench benchmark in the same VirtualBox and Docker environment. Each method had three trials, with a budget of 100 test executions per trial and a five-second timeout per execution. PERIOD's initialization dry run was excluded from the test budget.
 

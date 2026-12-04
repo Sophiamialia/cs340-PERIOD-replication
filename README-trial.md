@@ -2,7 +2,10 @@
 
 Contributor: Li Mengya (李梦雅)
 Experiment date: 2026-11-13
-Status: One pilot run per method; not a completed replication.
+Status: Initial pilot and subsequent repeated trials are archived.
+The tables in this document describe the initial pilot (Trial 01).
+Two subsequent trials per method are recorded in the root-level
+trial-results.csv and the corresponding archived run logs.
 
 ## Benchmark and source
 
@@ -92,12 +95,32 @@ Full equivalence with the paper setup remains to be validated.
 Files named reorder4-serial-trial01.log, similarly misspelled
 logs, and empty logs are failed launch attempts, not results.
 
-Still pending:
-- Independent repetitions and mean/standard deviation.
-- Further validation of the serial adaptation.
+## Repeated-trial summary
+
+Two additional independent trials were conducted for each method
+after the initial pilot. The results are recorded in the root-level
+`trial-results.csv` and the corresponding run logs.
+
+| Metric | PERIOD | Serial Compatibility |
+|---|---:|---:|
+| Number of trials | 3 | 3 |
+| Mean elapsed time (s) | 3.94950 | 16.35081 |
+| Sample SD (s) | 1.69585 | 10.33664 |
+| Mean error interleavings | 12.00 | 87.33 |
+| Total timeouts | 0 | 1 |
+
+These statistics describe the three recorded trials.
+The two implementations use different period-bound translations,
+so the results should not be interpreted as a fully controlled
+comparison of equivalent search spaces.
+
+## Remaining work
+
+- Further validation of the SerialCompat adaptation.
+- Verification of the exact initial PERIOD command against
+  the original execution records.
 - Investigation of the timeout and result discrepancies.
 - VM OS, Docker, image identity, and host hardware records.
-- A controlled extension experiment.
 
 AI assisted troubleshooting and generation of the compatibility
 adaptation. The team must review and validate these changes.
