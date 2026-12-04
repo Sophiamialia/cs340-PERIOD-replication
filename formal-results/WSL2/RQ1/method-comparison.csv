@@ -1,0 +1,4 @@
+Benchmark,PERIOD_Time_s,SerialCompat_Time_s,PERIOD_Errors,SerialCompat_Errors,PERIOD_Exploration,SerialCompat_Exploration,SerialCompat_to_PERIOD_Time_Ratio,Faster_Method
+reorder_10_bad,121.28842,204.13847,89.67,0,2350,10001,1.6831,PERIOD
+reorder_3_bad,5.86939,3.6169,6,9.33,27,30,0.6162,SerialCompat
+reorder_5_bad,12.10516,325.9628,20,814.33,225,5040,26.9276,PERIOD

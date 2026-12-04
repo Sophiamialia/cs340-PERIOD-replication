@@ -12,4 +12,5 @@ Total Tested Interleavings: 27
 Total Error Interleavings: 6
 Total Timeout Interleavings: 0
 Runtime: 5470
+Elapsed Time: 4.48360 seconds
 Status: Completed

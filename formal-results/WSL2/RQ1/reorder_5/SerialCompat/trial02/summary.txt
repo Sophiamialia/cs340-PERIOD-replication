@@ -1,0 +1,14 @@
+Experiment: RQ1
+Benchmark: reorder_5_bad
+Method: SerialCompat
+Environment: WSL2 + Docker
+ThreadNum: 5
+Bug Depth: 3
+Subprocess Timeout: 5 seconds
+Runs Limit: 10000
+Total Error Interleavings: 814
+Runtime: 767
+Total Timeout Interleavings: 0
+Total Rounds: 5040
+Elapsed Time: 310.22572 seconds
+Status: Completed

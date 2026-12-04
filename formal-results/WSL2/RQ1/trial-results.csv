@@ -1,0 +1,19 @@
+Benchmark,Method,Trial,Elapsed_Time_s,Errors,Timeouts,Exploration_Count,Count_Type
+reorder_10_bad,PERIOD (PDS),trial01,136.42655,90,0,2350,Rounds
+reorder_10_bad,PERIOD (PDS),trial02,139.35354,90,0,2350,Rounds
+reorder_10_bad,PERIOD (PDS),trial03,88.08518,89,0,2350,Rounds
+reorder_10_bad,SerialCompat,trial01,223.89095,0,0,10001,Rounds
+reorder_10_bad,SerialCompat,trial02,217.68045,0,0,10001,Rounds
+reorder_10_bad,SerialCompat,trial03,170.84402,0,0,10001,Rounds
+reorder_3_bad,SerialCompat,trial01,3.8741,10,0,30,Tested Interleavings
+reorder_3_bad,SerialCompat,trial02,3.40841,8,0,30,Tested Interleavings
+reorder_3_bad,SerialCompat,trial03,3.56819,10,0,30,Tested Interleavings
+reorder_3_bad,PERIOD (PDS),trial01,8.10928,6,0,27,Tested Interleavings
+reorder_3_bad,PERIOD (PDS),trial02,4.4836,6,0,27,Tested Interleavings
+reorder_3_bad,PERIOD (PDS),trial03,5.0153,6,0,27,Tested Interleavings
+reorder_5_bad,PERIOD (PDS),trial01,11.69183,20,0,225,Rounds
+reorder_5_bad,PERIOD (PDS),trial02,12.18678,20,0,225,Rounds
+reorder_5_bad,PERIOD (PDS),trial03,12.43688,20,0,225,Rounds
+reorder_5_bad,SerialCompat,trial01,357.73317,813,0,5040,Rounds
+reorder_5_bad,SerialCompat,trial02,310.22572,814,0,5040,Rounds
+reorder_5_bad,SerialCompat,trial03,309.9295,816,0,5040,Rounds

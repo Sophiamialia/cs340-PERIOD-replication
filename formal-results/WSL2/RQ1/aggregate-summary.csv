@@ -1,0 +1,7 @@
+Benchmark,Method,Trials,Mean_Elapsed_s,SD_Elapsed_s,Mean_Errors,SD_Errors,Mean_Timeouts,Mean_Exploration_Count,Count_Type
+reorder_10_bad,PERIOD (PDS),3,121.28842,28.79207,89.67,0.58,0,2350,Rounds
+reorder_10_bad,SerialCompat,3,204.13847,29.00057,0,0.0,0,10001,Rounds
+reorder_3_bad,PERIOD (PDS),3,5.86939,1.95793,6,0.0,0,27,Tested Interleavings
+reorder_3_bad,SerialCompat,3,3.6169,0.23664,9.33,1.15,0,30,Tested Interleavings
+reorder_5_bad,PERIOD (PDS),3,12.10516,0.37917,20,0.0,0,225,Rounds
+reorder_5_bad,SerialCompat,3,325.9628,27.51435,814.33,1.53,0,5040,Rounds

@@ -1,0 +1,14 @@
+Experiment: RQ1
+Benchmark: reorder_10_bad
+Method: PERIOD (PDS)
+Environment: WSL2 + Docker
+ThreadNum: 10
+Bug Depth: 3
+Subprocess Timeout: 5 seconds
+Runs Limit: 10000
+Total Error Interleavings: 90
+Total Timeout Interleavings: 0
+Total Rounds: 2350
+Runtime: 8790
+Elapsed Time: 136.42655 seconds
+Status: Completed
