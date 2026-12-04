@@ -1,121 +1,143 @@
-# RQ1: Reproduction Results
+# RQ1: Repeated Benchmark Experiments
 
-## 1. Experimental Objective
+## 1. Objective
 
-This experiment evaluates PERIOD (PDS) and SerialCompat
-on two concurrent benchmarks: reorder_3_bad and
-reorder_4_bad.
+This directory records the RQ1 experiments comparing PERIOD (PDS) and SerialCompat on three concurrency benchmarks:
 
-Three independent trials were conducted for each method
-and benchmark under the corresponding experimental
-configuration.
+- `reorder_3_bad`
+- `reorder_5_bad`
+- `reorder_10_bad`
 
-## 2. Experimental Environment
+Each method was run independently three times on each benchmark, giving **18 formal runs** in total (3 benchmarks × 2 methods × 3 trials).
 
-- Environment: WSL2 + Docker
-- Benchmark 1: reorder_3_bad (3 threads)
-- Benchmark 2: reorder_4_bad (4 threads)
-- Bug depth: 3
-- Subprocess timeout: 5 seconds
-- Runs limit: 10000
-- Number of trials: 3 per method and benchmark
+## 2. Experimental Environment and Repetition
 
-## 3. Results on reorder_3_bad (3 Threads)
+- Execution environment: WSL2 + Docker
+- Methods: PERIOD (PDS) and SerialCompat
+- Independent trials: 3 per method per benchmark
+- Per-method settings and raw outputs are retained with the corresponding trial directories.
+- The summary tables below are generated from the recorded trial results.
 
-### 3.1 PERIOD (PDS)
+The exploration-count unit is not identical across all benchmark/method combinations. In the CSV files, the unit is explicitly recorded as either `Tested Interleavings` or `Rounds`. These values should not be treated as directly interchangeable.
 
-| Trial | Tested | Errors | Timeouts |
-|---|---:|---:|---:|
-| 1 | 27 | 6 | 0 |
-| 2 | 27 | 6 | 0 |
-| 3 | 27 | 6 | 0 |
-| Average | 27 | 6 | 0 |
+## 3. Aggregate Results
 
-### 3.2 SerialCompat
+The following values are the three-trial means. `SD` is the standard deviation reported in the aggregate CSV.
 
-| Trial | Tested | Errors | Timeouts |
-|---|---:|---:|---:|
-| 1 | 30 | 10 | 0 |
-| 2 | 30 | 8 | 0 |
-| 3 | 30 | 10 | 0 |
-| Average | 30 | 9.33 | 0 |
+| Benchmark | Method | Mean elapsed time (s) | Time SD (s) | Mean errors | Error SD | Mean timeouts | Mean exploration count | Count unit |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| reorder_3_bad | PERIOD (PDS) | 5.86939 | 1.95793 | 6.00 | 0.00 | 0 | 27 | Tested interleavings |
+| reorder_3_bad | SerialCompat | 3.61690 | 0.23664 | 9.33 | 1.15 | 0 | 30 | Tested interleavings |
+| reorder_5_bad | PERIOD (PDS) | 12.10516 | 0.37917 | 20.00 | 0.00 | 0 | 225 | Rounds |
+| reorder_5_bad | SerialCompat | 325.96280 | 27.51435 | 814.33 | 1.53 | 0 | 5040 | Rounds |
+| reorder_10_bad | PERIOD (PDS) | 121.28842 | 28.79207 | 89.67 | 0.58 | 0 | 2350 | Rounds |
+| reorder_10_bad | SerialCompat | 204.13847 | 29.00057 | 0.00 | 0.00 | 0 | 10001 | Rounds |
 
-## 4. Results on reorder_4_bad (4 Threads)
+## 4. Per-Trial Results
 
-### 4.1 PERIOD (PDS)
+### 4.1 reorder_3_bad
+
+| Method | Trial | Elapsed time (s) | Errors | Timeouts | Exploration count |
+|---|---|---:|---:|---:|---:|
+| PERIOD (PDS) | 1 | 8.10928 | 6 | 0 | 27 |
+| PERIOD (PDS) | 2 | 4.48360 | 6 | 0 | 27 |
+| PERIOD (PDS) | 3 | 5.01530 | 6 | 0 | 27 |
+| SerialCompat | 1 | 3.87410 | 10 | 0 | 30 |
+| SerialCompat | 2 | 3.40841 | 8 | 0 | 30 |
+| SerialCompat | 3 | 3.56819 | 10 | 0 | 30 |
+
+The exploration count is measured in tested interleavings.
+
+### 4.2 reorder_5_bad
+
+| Method | Trial | Elapsed time (s) | Errors | Timeouts | Exploration count |
+|---|---|---:|---:|---:|---:|
+| PERIOD (PDS) | 1 | 11.69183 | 20 | 0 | 225 |
+| PERIOD (PDS) | 2 | 12.18678 | 20 | 0 | 225 |
+| PERIOD (PDS) | 3 | 12.43688 | 20 | 0 | 225 |
+| SerialCompat | 1 | 357.73317 | 813 | 0 | 5040 |
+| SerialCompat | 2 | 310.22572 | 814 | 0 | 5040 |
+| SerialCompat | 3 | 309.92950 | 816 | 0 | 5040 |
+
+The exploration count is measured in rounds.
+
+### 4.3 reorder_10_bad
+
+| Method | Trial | Elapsed time (s) | Errors | Timeouts | Exploration count |
+|---|---|---:|---:|---:|---:|
+| PERIOD (PDS) | 1 | 136.42655 | 90 | 0 | 2350 |
+| PERIOD (PDS) | 2 | 139.35354 | 90 | 0 | 2350 |
+| PERIOD (PDS) | 3 | 88.08518 | 89 | 0 | 2350 |
+| SerialCompat | 1 | 223.89095 | 0 | 0 | 10001 |
+| SerialCompat | 2 | 217.68045 | 0 | 0 | 10001 |
+| SerialCompat | 3 | 170.84402 | 0 | 0 | 10001 |
+
+The exploration count is measured in rounds. SerialCompat reached the recorded 10001-round limit in all three trials without recording an error. This means **no error was detected within the configured exploration limit**; it does not establish that the benchmark contains no bug.
+
+## 5. Preliminary Comparison
+
+- **reorder_3_bad:** SerialCompat completed the recorded exploration slightly faster on average (3.61690 s versus 5.86939 s) and reported more errors (9.33 versus 6.00).
+- **reorder_5_bad:** PERIOD completed the recorded exploration substantially faster on average (12.10516 s versus 325.96280 s). The recorded mean error counts were 20.00 for PERIOD and 814.33 for SerialCompat.
+- **reorder_10_bad:** PERIOD completed its recorded exploration faster on average (121.28842 s versus 204.13847 s) and reported 89.67 errors on average. SerialCompat reached 10001 rounds in each trial without reporting an error.
+
+These observations describe the current experimental runs only. In particular, raw error counts should not be interpreted as a direct measure of relative effectiveness unless the explored search spaces and counting definitions are equivalent. The exploration-count units also differ between `reorder_3_bad` and the other two benchmarks.
+
+## 6. Data and Reproducibility
+
+The main summary files are:
+
+- `trial-results.csv` — per-trial measurements for all three benchmarks.
+- `aggregate-summary.csv` — three-trial means and standard deviations.
+- `method-comparison.csv` — side-by-side aggregate comparison.
+
+The result directory contains benchmark-specific trial folders and the aggregate CSV files. Folder nesting is not fully uniform across benchmarks, so use the actual paths in the repository rather than assuming that every benchmark has an identical directory layout.
+
+**Archive completeness:** the subsequent file inventory confirmed six `summary.txt` files and six corresponding `run.log` files under each of `reorder_3`, `reorder_5`, and `reorder_10`. Therefore, all 18 trial summaries and 18 run logs are present in the checked archive.
+
+The raw logs and error records, when present, should be treated as the primary evidence when verifying any summary value.
+
+## 7. Limitations
+
+1. Only the three benchmarks listed in this README are summarized here; this is not a claim that every benchmark in the original paper has been reproduced.
+2. The exploration-count units are not uniform across all benchmark/method combinations.
+3. The number of recorded errors depends on the search space actually explored and the implementation's counting/output conventions.
+4. For `reorder_10_bad`, SerialCompat reached the 10001-round limit without reporting an error; further investigation would be needed before drawing conclusions about bug absence or comparative detection capability.
+5. Three independent trials provide an initial repeatability check but are not sufficient to characterize all sources of experimental variability.
+
+## 8. Status
+
+- [x] Three benchmarks included: `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad`.
+- [x] Three PERIOD trials per benchmark.
+- [x] Three SerialCompat trials per benchmark.
+- [x] Per-trial values and aggregate statistics recorded in the CSV files.
+- [x] Preliminary method comparison documented.
+- [x] Verified that all three benchmarks have six trial summaries and six corresponding run logs.
+- [ ] Further interpretation of search-space equivalence and exploration-count semantics.
+- [ ] Cross-check all summary values against raw logs before final report submission.
+
+
+## 9. Earlier Recorded Experiment: reorder_4_bad
+
+The earlier version of this README documented a separate three-trial experiment on `reorder_4_bad`. These results are retained here as historical records and are **not included** in the current 18-run RQ1 aggregate tables above.
+
+### PERIOD (PDS)
 
 | Trial | Tested | Errors | Timeouts |
 |---|---:|---:|---:|
 | 1 | 100 | 11 | 1 |
 | 2 | 100 | 12 | 0 |
 | 3 | 100 | 12 | 0 |
-| Average | 100 | 11.67 | 0.33 |
+| Recorded average | 100 | 11.67 | 0.33 |
 
-Average runtime: 7783.33
+Recorded average elapsed time: 16.83212 seconds.
 
-Average elapsed time: 16.83212 seconds.
-
-### 4.2 SerialCompat
+### SerialCompat
 
 | Trial | Tested | Errors | Timeouts |
 |---|---:|---:|---:|
 | 1 | 384 | 90 | 0 |
 | 2 | 384 | 90 | 0 |
 | 3 | 384 | 88 | 0 |
-| Average | 384 | 89.33 | 0 |
+| Recorded average | 384 | 89.33 | 0 |
 
-Average runtime: 742.
-
-## 5. Preliminary Comparison
-
-On reorder_3_bad, SerialCompat explored 30 interleavings,
-while PDS explored 27 interleavings per trial.
-
-On reorder_4_bad, SerialCompat explored 384 interleavings,
-while PDS explored 100 interleavings per trial.
-
-SerialCompat detected more error interleavings in both
-benchmark experiments.
-
-However, the number of explored interleavings differs
-between the methods. Therefore, raw error counts should
-not be interpreted as a direct measure of overall
-effectiveness.
-
-## 6. Repeated-Trial Analysis
-
-PDS consistently detected 6 errors in all three
-reorder_3_bad trials.
-
-For reorder_4_bad, PDS detected 11, 12, and 12 errors.
-
-SerialCompat detected 10, 8, and 10 errors on
-reorder_3_bad, and 90, 90, and 88 errors on
-reorder_4_bad.
-
-No timeouts occurred in the SerialCompat trials.
-
-One timeout occurred in the first PDS trial on
-reorder_4_bad.
-
-## 7. Data Organization
-
-All experimental records are stored under:
-
-formal-results/WSL2/
-
-The directories contain:
-- Raw execution logs (run.log)
-- Experimental summaries (summary.txt)
-- Error interleaving records
-- Timeout records, where applicable
-- Aggregate CSV files
-
-## 8. Current Status
-
-- reorder_3_bad: 3 PDS trials and 3 SerialCompat trials.
-- reorder_4_bad: 3 PDS trials and 3 SerialCompat trials.
-- All 12 trials completed.
-- Error interleaving files collected.
-- Timeout records collected where applicable.
-- Aggregate experimental statistics prepared.
+These earlier results are preserved for traceability. They should be interpreted using their original experimental configuration and should not be combined with the newer `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad` aggregate statistics.

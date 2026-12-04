@@ -17,13 +17,14 @@ This repository documents our replication experiments. The original PERIOD tool 
 
 ## 2. Team Members
 
-| Full Name | Student ID | GitHub Username | Main Responsibility |
+| Full Name | Student ID | GitHub Username | Recorded Contribution |
 |---|---|---|---|
-| Li Mengya | 1240035896 | Sophiamialia | TBD |
-| Jiao Yuhan | 1240023651 | jiaoyuhan060208 | TBD |
-| Lin Mengyao | 1240020457 | lynn060104 | TBD |
+| Li Mengya | 1240035896 | Sophiamialia | RQ2 experiments |
+| Jiao Yuhan | 1240023651 | jiaoyuhan060208 | RQ3 runtime experiments |
+| Lin Mengyao | 1240020457 | lynn060104 | RQ1 repeated benchmark experiments |
 
-Team responsibilities and individual contributions will be updated as the project progresses.
+The table summarizes contributions documented in the repository.
+It does not replace the team's agreed division of responsibilities.
 
 ## 3. Replication Objectives
 
@@ -34,7 +35,52 @@ The project aims to:
 3. Conduct a controlled extension experiment.
 4. Document experimental configurations, results, limitations, and deviations from the original paper.
 
-The current formal experiments focus on the `CS.reorder_4_bad` benchmark corresponding to Table 2 of the paper.
+The repository now contains several experimental result sets:
+
+- RQ1: PERIOD and SerialCompat repeated experiments on `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad`.
+- RQ2: Bug-detection comparisons involving PERIOD, SerialCompat, and Native execution.
+- RQ3: Runtime-overhead measurements on `reorder_5_bad` and `reorder_10_bad`.
+- Additional `CS.reorder_4_bad` baseline and replay experiments.
+
+The following sections preserve the earlier `CS.reorder_4_bad` experiment records as historical experimental evidence. They should not be confused with the newer RQ1-RQ3 result sets.
+
+## 3.1 Current Experimental Results
+
+### RQ1 — Repeated Benchmark Experiments
+
+The WSL2 result set contains three independent trials for each method on each of three benchmarks.
+
+| Benchmark | Method | Mean elapsed time (s) | Mean errors | Mean timeouts |
+|---|---|---:|---:|---:|
+| reorder_3_bad | PERIOD (PDS) | 5.86939 | 6.00 | 0 |
+| reorder_3_bad | SerialCompat | 3.61690 | 9.33 | 0 |
+| reorder_5_bad | PERIOD (PDS) | 12.10516 | 20.00 | 0 |
+| reorder_5_bad | SerialCompat | 325.96280 | 814.33 | 0 |
+| reorder_10_bad | PERIOD (PDS) | 121.28842 | 89.67 | 0 |
+| reorder_10_bad | SerialCompat | 204.13847 | 0.00 | 0 |
+
+The RQ1 archive contains 18 run logs and 18 corresponding summary files. Exploration-count units differ between benchmarks, so raw counts should not be directly compared without considering their definitions.
+
+Detailed results: `formal-results/WSL2/RQ1/README.md`.
+
+### RQ2 — Bug Detection Comparison
+
+The ten-trial comparison on `reorder_3_bad` and `reorder_4_bad` records that PERIOD and SerialCompat detected the target assertion failure in all ten trials on both benchmarks. Native did not observe the target failure in 1,000 executions per benchmark.
+
+See `formal-results/RQ2/README.md` for the configurations and archived results.
+
+### RQ3 — Runtime Overhead
+
+| Benchmark | Native mean (ms) | PERIOD mean (ms) | PERIOD / Native |
+|---|---:|---:|---:|
+| reorder_5_bad | 6.648 | 17.957 | 2.701x |
+| reorder_10_bad | 4.562 | 15.557 | 3.410x |
+
+Each mean is based on 30 subprocess timings. The timing scope and limitations are documented in `formal-results/RQ3/README.md`.
+
+### Interpretation
+
+These experiments cover different benchmarks, execution environments, and measurement scopes. Their results should be interpreted separately according to the corresponding experimental configurations. They do not establish a complete reproduction of every result in the original paper.
 
 ## 4. Experimental Environment
 
@@ -51,7 +97,7 @@ The current formal experiments focus on the `CS.reorder_4_bad` benchmark corresp
 | Container OS | Ubuntu 18.04.5 LTS |
 | Python version | 3.6.9 |
 | Clang version | 10.0.0 |
-| Container | eager_ramanujan |
+| Container name in the recorded environment snapshot | eager_ramanujan |
 | Docker image | period:latest |
 
 Upstream source commit:
