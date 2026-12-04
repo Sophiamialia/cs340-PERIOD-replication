@@ -39,3 +39,20 @@ The [ten-trial archive](rq2-reorder3-4-ten-trials.TiDBkI.tar.gz) contains the pe
 | Native | 100 | 0/10 | 0/10 | Not observed | 0 |
 
 SerialCompat trials 9 and 10 ran after a VM reboot under the same Linux kernel version (`7.0.0-44-generic`). The [five-thread archive](rq2-reorder5-ten-trials.nffwvi.tar.gz) contains the raw logs, Native result tables, build log, and restart record.
+
+### `reorder_10_bad` — Ten-trial comparison
+
+We ran ten trials per method in the PERIOD Docker container on an Ubuntu VirtualBox guest.
+
+| Method | Test attempts per trial | Trials detecting the target assertion failure within the first 100 attempts | First detection | Total timeouts across ten trials |
+| --- | ---: | ---: | --- | ---: |
+| PERIOD | 2,350 | 10/10 | Schedule 27 in every trial | 6 |
+| SerialCompat | 10,000 | 0/10 | Not observed within 10,000 schedules per trial | 21 |
+| Native | 100 | 0/10 | Not observed within 100 executions per trial | 0 |
+
+The first 100 attempts provide a common comparison window. SerialCompat also did not observe the target assertion failure in its full 10,000-schedule budget. Its raw logs report `Round = 10001` because `test 10001: End Testing!` marks the end of the run. The CSV records both the raw round counter and the actual number of scheduled attempts.
+
+The SerialCompat batch resumed after container interruptions. The results include ten completed trials.
+
+- [Per-trial summary CSV](rq2-reorder10-trial-summary.csv)
+- [Raw logs archive](rq2-reorder10-ten-trials.1TfDzW.tar.gz)
