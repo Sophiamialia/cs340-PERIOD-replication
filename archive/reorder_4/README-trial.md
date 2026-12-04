@@ -80,11 +80,11 @@ Its requested size was 24300 bytes; the existing segment was
 24008 bytes. The old and current runners also use different
 array element widths and offsets.
 
-run_SerialCompat.py preserves the old runner's scheduling logic,
+[`run_SerialCompat.py`](../../run_SerialCompat.py) preserves the old runner's scheduling logic,
 while copying three shared-memory helper functions from
 run_PDS.py and changing four array declarations to c_uint16.
 The original runner was not overwritten.
-Changes are preserved in serial-compat.patch.
+Changes are preserved in [`serial-compat.patch`](../../serial-compat.patch).
 
 This is an adapted serial implementation, not an unmodified
 execution of the paper's original Serial artifact.
@@ -98,8 +98,8 @@ logs, and empty logs are failed launch attempts, not results.
 ## Repeated-trial summary
 
 Two additional independent trials were conducted for each method
-after the initial pilot. The results are recorded in the root-level
-`trial-results.csv` and the corresponding run logs.
+after the initial pilot. See [`trial-results.csv`](trial-results.csv)
+and the corresponding run logs in this directory.
 
 | Metric | PERIOD | Serial Compatibility |
 |---|---:|---:|

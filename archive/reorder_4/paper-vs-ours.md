@@ -137,4 +137,4 @@ Sample standard deviation: 10.33664 s
 - reorder4-serial-compat-trial01.log
 - reorder4-serial-compat-trial02.log
 - reorder4-serial-compat-trial03.log
-- serial-compat.patch
+- [serial-compat.patch](../../serial-compat.patch)

@@ -127,10 +127,9 @@ be reconciled with the currently archived raw logs.
 The currently verified three-trial records are maintained separately
 in the repository root:
 
-- `trial-results.csv`
-- `trial-summary.csv`
-- `reorder4-period-trial01.log` through `reorder4-period-trial03.log`
-- `reorder4-serial-compat-trial01.log` through `reorder4-serial-compat-trial03.log`
+- [Early `trial-results.csv`](../../../archive/reorder_4/trial-results.csv)
+- [Early `trial-summary.csv`](../../../archive/reorder_4/trial-summary.csv)
+- [The six archived PERIOD and SerialCompat logs](../../../archive/reorder_4/)
 
 The archived PERIOD logs report 12 error interleavings in each trial.
 The SerialCompat logs report 85, 87, and 90 error interleavings,

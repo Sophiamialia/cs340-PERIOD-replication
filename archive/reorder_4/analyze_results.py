@@ -3,6 +3,8 @@ import csv
 import statistics
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+
 FILES = {
     "PERIOD": [
         "reorder4-period-trial01.log",
@@ -20,7 +22,7 @@ ANSI_RE = re.compile(r'\x1b\[[0-9;]*[A-Za-z]')
 
 
 def analyze(filename):
-    text = Path(filename).read_text(errors="replace")
+    text = (HERE / filename).read_text(errors="replace")
 
     # Remove terminal color codes
     text = ANSI_RE.sub("", text)
@@ -126,7 +128,7 @@ for method, trials in [
     print(f"Total timeouts: {s['total_timeouts']}")
 
 # Export raw trial-level data
-with open("trial-results.csv", "w", newline="") as f:
+with (HERE / "trial-results.csv").open("w", newline="") as f:
     writer = csv.DictWriter(
         f,
         fieldnames=[
@@ -138,7 +140,7 @@ with open("trial-results.csv", "w", newline="") as f:
     writer.writerows(all_results)
 
 # Export summary data
-with open("trial-summary.csv", "w", newline="") as f:
+with (HERE / "trial-summary.csv").open("w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow([
         "Method", "Mean elapsed time (s)",
