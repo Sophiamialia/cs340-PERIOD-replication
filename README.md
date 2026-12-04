@@ -11,7 +11,7 @@ A three-member group project for CS340 Operating Systems, Academic Year 2026–2
 | RQ3: Runtime overhead | Native and PERIOD timings on nine synthetic benchmarks. Native, IPB, IDB, and PCT timings on two benchmarks in a separate SCTBench VM. | Jiao Yuhan | [RQ3 timings, environments, and raw archives](formal-results/RQ3/README.md) |
 | Extension: Shared counter | 2, 4, and 8 workers, with three trials per setting | Jiao Yuhan | [Extension source, results, and raw logs](period-extension/README.md) |
 
-The [experiment archive](archive/README.md) holds the early `reorder_4_bad` trials and smoke checks. The [earlier replay results](formal-results/reorder_4/reproduction-summary.md) and [RQ1 verification notes](formal-results/WSL2/RQ1/README.md#9-earlier-recorded-experiment-reorder_4_bad) explain how these records relate to the current results.
+The [experiment records](experiment-records/README.md) document the `reorder_4_bad` trials and smoke checks. The [earlier replay results](formal-results/reorder_4/reproduction-summary.md) and [RQ1 verification notes](formal-results/WSL2/RQ1/README.md#9-earlier-recorded-experiment-reorder_4_bad) explain how these records relate to the current results.
 
 ## 1. Selected Paper
 
@@ -53,7 +53,7 @@ The repository now contains several experimental result sets:
 - RQ3: Native/PERIOD timings on nine synthetic benchmarks, plus Native/IPB/IDB/PCT timings for two benchmarks in a separate SCTBench environment.
 - Additional `CS.reorder_4_bad` baseline and replay experiments.
 
-The following sections preserve the earlier `CS.reorder_4_bad` experiment records as historical experimental evidence. They should not be confused with the newer RQ1-RQ3 result sets.
+The following sections also document the `CS.reorder_4_bad` baseline and replay experiments, with the configurations used for each set of runs.
 
 ## 3.1 Current Experimental Results
 
@@ -392,13 +392,13 @@ period-extension/
 ├── thread_scale.c
 └── formal-logs/
 
-archive/
+experiment-records/
 ├── README.md
 ├── reorder_4/
 └── smoke-tests/
 ```
 
-The [SerialCompat runner](run_SerialCompat.py), [compatibility patch](serial-compat.patch), and [environment snapshot](environment-container.txt) are available at the repository root. See the [archive index](archive/README.md) for the early trial summaries, raw logs, and analysis script.
+The [SerialCompat runner](run_SerialCompat.py), [compatibility patch](serial-compat.patch), and [environment snapshot](environment-container.txt) are available at the repository root. See the [experiment records](experiment-records/README.md) for trial summaries, raw logs, and analysis script.
 
 ## 10. Limitations and Future Work
 

@@ -96,7 +96,7 @@ The result directory contains benchmark-specific trial folders and the aggregate
 
 The raw logs and error records, when present, should be treated as the primary evidence when verifying any summary value.
 
-The current three-benchmark RQ1 results are summarized in `trial-results.csv`, `aggregate-summary.csv`, and `method-comparison.csv`. The existing `overall-comparison.csv` and `reorder_4_method-comparison.csv` are retained as separate historical comparison records. They should not be treated as replacements for the current three-benchmark aggregate. The datasets must not be merged without an explicit methodological explanation.
+The current three-benchmark RQ1 results are summarized in `trial-results.csv`, `aggregate-summary.csv`, and `method-comparison.csv`. The existing `overall-comparison.csv` and `reorder_4_method-comparison.csv` are retained as separate comparison runs. They should not be treated as replacements for the current three-benchmark aggregate. The datasets must not be merged without an explicit methodological explanation.
 
 ## 7. Limitations
 
@@ -127,9 +127,9 @@ be reconciled with the currently archived raw logs.
 The currently verified three-trial records are maintained separately
 in the repository root:
 
-- [Early `trial-results.csv`](../../../archive/reorder_4/trial-results.csv)
-- [Early `trial-summary.csv`](../../../archive/reorder_4/trial-summary.csv)
-- [The six archived PERIOD and SerialCompat logs](../../../archive/reorder_4/)
+- [`reorder_4_bad` trial results](../../../experiment-records/reorder_4/trial-results.csv)
+- [`reorder_4_bad` trial summary](../../../experiment-records/reorder_4/trial-summary.csv)
+- [The six PERIOD and SerialCompat run logs](../../../experiment-records/reorder_4/)
 
 The archived PERIOD logs report 12 error interleavings in each trial.
 The SerialCompat logs report 85, 87, and 90 error interleavings,
@@ -138,6 +138,5 @@ with one timeout in Trial 01.
 The verified mean elapsed times are 3.94950 seconds for PERIOD
 and 16.35081 seconds for SerialCompat.
 
-These historical `reorder_4_bad` experiments are separate from
-the current three-benchmark RQ1 aggregate and must not be merged
-with its 18 formal runs.
+The `reorder_4_bad` experiments are reported separately from the
+18 runs in the three-benchmark RQ1 aggregate.
