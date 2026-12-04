@@ -29,3 +29,13 @@ We ran ten trials per method on each benchmark. PERIOD and SerialCompat detected
 PERIOD and SerialCompat used a limit of 10,000 schedules per trial. Native used 100 executions per trial. Each test execution had a five-second timeout.
 
 The [ten-trial archive](rq2-reorder3-4-ten-trials.TiDBkI.tar.gz) contains the per-trial CSV summaries and raw logs for all three methods.
+
+## Ten-trial comparison on `reorder_5_bad`
+
+| Method | Executions per trial | Trials detecting the target failure within the first 100 executions | Trials detecting it across the full run | First detection | Total timeouts |
+|---|---:|---:|---:|---|---:|
+| PERIOD | 225 | 10/10 | 10/10 | 12 in nine trials, 17 in one | 0 |
+| SerialCompat | 5,040 | 0/10 | 10/10 | 283 in seven trials, 165, 272, and 284 once each | 7 |
+| Native | 100 | 0/10 | 0/10 | Not observed | 0 |
+
+SerialCompat trials 9 and 10 ran after a VM reboot under the same Linux kernel version (`7.0.0-44-generic`). The [five-thread archive](rq2-reorder5-ten-trials.nffwvi.tar.gz) contains the raw logs, Native result tables, build log, and restart record.
