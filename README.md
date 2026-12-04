@@ -4,12 +4,10 @@ A three-member group project for CS340 Operating Systems, Academic Year 2026–2
 
 ## Experiment index
 
-| Work | Recorded scope | Contributor | Results and evidence |
-|---|---|---|---|
-| RQ1: Schedule exploration | PERIOD and SerialCompat on `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad` | Lin Mengyao | [RQ1 results and trial logs](formal-results/WSL2/RQ1/README.md) |
-| RQ2: Bug detection | Ten trials per method on `reorder_3_bad`, `reorder_4_bad`, and `reorder_5_bad` | Li Mengya | [RQ2 results and raw archives](formal-results/RQ2/README.md) |
-| RQ3: Runtime overhead | Native and PERIOD timings on nine synthetic benchmarks. Native, IPB, IDB, and PCT timings on two benchmarks in a separate SCTBench VM. | Jiao Yuhan | [RQ3 timings, environments, and raw archives](formal-results/RQ3/README.md) |
-| Extension: Shared counter | 2, 4, and 8 workers, with three trials per setting | Jiao Yuhan | [Extension source, results, and raw logs](period-extension/README.md) |
+- **RQ1: Schedule exploration** (Lin Mengyao). PERIOD and SerialCompat on `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad`. [RQ1 results and trial logs](formal-results/WSL2/RQ1/README.md)
+- **RQ2: Bug detection** (Li Mengya). Ten trials per method on `reorder_3_bad`, `reorder_4_bad`, and `reorder_5_bad`. [RQ2 results and raw archives](formal-results/RQ2/README.md)
+- **RQ3: Runtime overhead** (Jiao Yuhan). Native and PERIOD timings on nine synthetic benchmarks. Native, IPB, IDB, and PCT timings on two benchmarks in a separate SCTBench VM. [RQ3 timings, environments, and raw archives](formal-results/RQ3/README.md)
+- **Extension: Shared counter** (Jiao Yuhan). 2, 4, and 8 workers, with three trials per setting. [Extension source, results, and raw logs](period-extension/README.md)
 
 The [experiment records](experiment-records/README.md) document the `reorder_4_bad` trials and smoke checks. The [earlier replay results](formal-results/reorder_4/reproduction-summary.md) and [RQ1 verification notes](formal-results/WSL2/RQ1/README.md#9-earlier-recorded-experiment-reorder_4_bad) explain how these records relate to the current results.
 
@@ -28,11 +26,13 @@ This repository documents our replication experiments. The original PERIOD tool 
 
 ## 2. Team Members
 
-| Full Name | Student ID | GitHub Username | Recorded Contribution |
-|---|---|---|---|
-| Li Mengya | 1240035896 | Sophiamialia | RQ2 experiments |
-| Jiao Yuhan | 1240023651 | jiaoyuhan060208 | RQ3 runtime experiments |
-| Lin Mengyao | 1240020457 | lynn060104 | RQ1 repeated benchmark experiments |
+```text
+Full Name     Student ID   GitHub Username   Recorded Contribution
+-----------   ----------   ---------------   ----------------------------------
+Li Mengya     1240035896   Sophiamialia      RQ2 experiments
+Jiao Yuhan    1240023651   jiaoyuhan060208   RQ3 runtime experiments
+Lin Mengyao   1240020457   lynn060104        RQ1 repeated benchmark experiments
+```
 
 The table summarizes contributions documented in the repository.
 It does not replace the team's agreed division of responsibilities.
@@ -61,14 +61,16 @@ The following sections also document the `CS.reorder_4_bad` baseline and replay 
 
 The WSL2 result set contains three independent trials for each method on each of three benchmarks.
 
-| Benchmark | Method | Mean elapsed time (s) | Mean errors | Mean timeouts |
-|---|---|---:|---:|---:|
-| reorder_3_bad | PERIOD (PDS) | 5.86939 | 6.00 | 0 |
-| reorder_3_bad | SerialCompat | 3.61690 | 9.33 | 0 |
-| reorder_5_bad | PERIOD (PDS) | 12.10516 | 20.00 | 0 |
-| reorder_5_bad | SerialCompat | 325.96280 | 814.33 | 0 |
-| reorder_10_bad | PERIOD (PDS) | 121.28842 | 89.67 | 0 |
-| reorder_10_bad | SerialCompat | 204.13847 | 0.00 | 0 |
+```text
+Benchmark        Method         Mean elapsed time (s)   Mean errors   Mean timeouts
+--------------   ------------   ---------------------   -----------   -------------
+reorder_3_bad    PERIOD (PDS)                 5.86939          6.00               0
+reorder_3_bad    SerialCompat                 3.61690          9.33               0
+reorder_5_bad    PERIOD (PDS)                12.10516         20.00               0
+reorder_5_bad    SerialCompat               325.96280        814.33               0
+reorder_10_bad   PERIOD (PDS)               121.28842         89.67               0
+reorder_10_bad   SerialCompat               204.13847          0.00               0
+```
 
 The RQ1 archive contains 18 run logs and 18 corresponding summary files. Exploration-count units differ between benchmarks, so raw counts should not be directly compared without considering their definitions.
 
@@ -91,10 +93,12 @@ See the [RQ2 results](formal-results/RQ2/README.md) for configurations and raw l
 
 The table shows the initial two-benchmark Native/PERIOD measurements.
 
-| Benchmark | Native mean (ms) | PERIOD mean (ms) | PERIOD / Native |
-|---|---:|---:|---:|
-| reorder_5_bad | 6.648 | 17.957 | 2.701x |
-| reorder_10_bad | 4.562 | 15.557 | 3.410x |
+```text
+Benchmark        Native mean (ms)   PERIOD mean (ms)   PERIOD / Native
+--------------   ----------------   ----------------   ---------------
+reorder_5_bad               6.648             17.957            2.701x
+reorder_10_bad              4.562             15.557            3.410x
+```
 
 Each mean is based on 30 subprocess timings. The [RQ3 results and archive index](formal-results/RQ3/README.md) also links seven additional Native/PERIOD benchmark runs, one `reorder_10_bad` repeat, and two SCTBench archives containing Native, IPB, IDB, and PCT measurements. Each environment has its own Native measurements and timing scope.
 
@@ -105,11 +109,13 @@ on a shared-counter program with 2, 4, and 8 workers.
 Each worker performs two counter updates under a mutex.
 Three independent runs were conducted for each worker setting.
 
-| Workers | Schedules per run | Mean elapsed time (s) | Sample SD (s) | Total timeouts |
-|---:|---:|---:|---:|---:|
-| 2 | 26 | 1.42502 | 0.47142 | 0 |
-| 4 | 364 | 18.21780 | 4.00781 | 0 |
-| 8 | 3256 | 245.14873 | 160.90990 | 2 |
+```text
+Workers   Schedules per run   Mean elapsed time (s)   Sample SD (s)   Total timeouts
+-------   -----------------   ---------------------   -------------   --------------
+      2                  26                 1.42502         0.47142                0
+      4                 364                18.21780         4.00781                0
+      8                3256               245.14873       160.90990                2
+```
 
 All nine runs reported zero error interleavings.
 Both timeouts occurred in the second 8-worker run.
@@ -131,21 +137,24 @@ These experiments cover different benchmarks, execution environments, and measur
 
 ## 4. Experimental Environment
 
-| Item | Configuration |
-|---|---|
-| Host OS | Windows 11 |
-| Linux environment | WSL2 |
-| Distribution | Ubuntu 22.04.1 LTS |
-| Architecture | x86_64 |
-| CPU | 12th Gen Intel Core i5-1230U |
-| Logical CPUs | 12 |
-| Available memory | Approximately 7.6 GiB |
-| Docker version | 29.1.3 |
-| Container OS | Ubuntu 18.04.5 LTS |
-| Python version | 3.6.9 |
-| Clang version | 10.0.0 |
-| Container name in the recorded environment snapshot | eager_ramanujan |
-| Docker image | period:latest |
+```text
+Item                                               Configuration
+------------------------------------------------   ----------------------------
+Host OS                                            Windows 11
+Linux environment                                  WSL2
+Distribution                                       Ubuntu 22.04.1 LTS
+Architecture                                       x86_64
+CPU                                                12th Gen Intel Core i5-1230U
+Logical CPUs                                       12
+Available memory                                   Approximately 7.6 GiB
+Docker version                                     29.1.3
+Container OS                                       Ubuntu 18.04.5 LTS
+Python version                                     3.6.9
+Clang version                                      10.0.0
+Container name in the recorded environment         eager_ramanujan
+snapshot
+Docker image                                       period:latest
+```
 
 Upstream source commit:
 
@@ -158,14 +167,16 @@ Detailed environment information is available in `environment-container.txt`.
 The worker-count extension used a separate environment and must
 not be described as part of the WSL2 hardware configuration:
 
-| Item | Worker-count extension |
-|---|---|
-| Distribution | Ubuntu 22.04.5 LTS |
-| Kernel | 6.8.0-149-generic |
-| Architecture | x86_64 |
-| Visible CPUs | 4 |
-| Memory | 7.8 GiB total |
-| Docker version | 29.1.3 |
+```text
+Item             Worker-count extension
+--------------   ----------------------
+Distribution     Ubuntu 22.04.5 LTS
+Kernel           6.8.0-149-generic
+Architecture     x86_64
+Visible CPUs     4
+Memory           7.8 GiB total
+Docker version   29.1.3
+```
 
 See `period-extension/environment.txt` for the recorded details.
 
@@ -209,13 +220,15 @@ The two runners translate their depth arguments into period bounds differently. 
 
 Three independent trials were conducted.
 
-| Metric | Trial 01 | Trial 02 | Trial 03 |
-|---|---:|---:|---:|
-| Total schedules | 100 | 100 | 100 |
-| First error schedule | 9 | 9 | 9 |
-| Error interleavings | 12 | 12 | 12 |
-| Timeouts | 0 | 0 | 0 |
-| Elapsed time (s) | 5.52715 | 2.15610 | 4.16526 |
+```text
+Metric                 Trial 01   Trial 02   Trial 03
+--------------------   --------   --------   --------
+Total schedules             100        100        100
+First error schedule          9          9          9
+Error interleavings          12         12         12
+Timeouts                      0          0          0
+Elapsed time (s)        5.52715    2.15610    4.16526
+```
 
 Mean elapsed time: 3.94950 seconds.
 
@@ -227,13 +240,15 @@ PERIOD consistently detected its first error at schedule 9 in all three trials.
 
 Three independent trials were conducted.
 
-| Metric | Trial 01 | Trial 02 | Trial 03 |
-|---|---:|---:|---:|
-| Total schedules | 384 | 384 | 384 |
-| First error schedule | 47 | 47 | 47 |
-| Error interleavings | 85 | 87 | 90 |
-| Timeouts | 1 | 0 | 0 |
-| Elapsed time (s) | 28.28271 | 10.12333 | 10.64638 |
+```text
+Metric                 Trial 01   Trial 02   Trial 03
+--------------------   --------   --------   --------
+Total schedules             384        384        384
+First error schedule         47         47         47
+Error interleavings          85         87         90
+Timeouts                      1          0          0
+Elapsed time (s)       28.28271   10.12333   10.64638
+```
 
 Mean elapsed time: 16.35081 seconds.
 
@@ -243,12 +258,14 @@ One timeout was observed in Trial 01. Its cause has not been independently estab
 
 ### 6.3 Comparison Between Methods
 
-| Metric | PERIOD | Serial Compatibility |
-|---|---:|---:|
-| Mean elapsed time (s) | 3.94950 | 16.35081 |
-| Total schedules per trial | 100 | 384 |
-| Mean error interleavings | 12.00 | 87.33 |
-| Total timeouts across trials | 0 | 1 |
+```text
+Metric                          PERIOD   Serial Compatibility
+----------------------------   -------   --------------------
+Mean elapsed time (s)          3.94950               16.35081
+Total schedules per trial          100                    384
+Mean error interleavings         12.00                  87.33
+Total timeouts across trials         0                      1
+```
 
 PERIOD detected the first error earlier and completed the configured search in less time in these experiments.
 
@@ -258,11 +275,13 @@ However, the two implementations explored different numbers of schedules and use
 
 The paper reports the following results for `CS.reorder_4_bad` in Table 2.
 
-| Metric | PERIOD Paper | PERIOD Ours | Serial Paper | Serial Compatibility Ours |
-|---|---:|---:|---:|---:|
-| Schedules to first bug | 9 | 9 | 37 | 47 |
-| Total schedules | 100 | 100 | 384 | 384 |
-| Buggy schedules / Error interleavings | 12 | 12 | 90 | 87.33 (mean) |
+```text
+Metric                                  PERIOD Paper   PERIOD Ours   Serial Paper   Serial Compatibility Ours
+-------------------------------------   ------------   -----------   ------------   -------------------------
+Schedules to first bug                             9             9             37                          47
+Total schedules                                  100           100            384                         384
+Buggy schedules / Error interleavings             12            12             90                87.33 (mean)
+```
 
 Observations:
 
@@ -282,9 +301,11 @@ Therefore, this work is a partial reproduction of the selected benchmark, not a 
 
 Two saved baseline error sets were compared.
 
-| Metric | Original Baseline | New Baseline |
-|---|---:|---:|
-| Error schedules | 86 | 91 |
+```text
+Metric            Original Baseline   New Baseline
+---------------   -----------------   ------------
+Error schedules                  86             91
+```
 
 The comparison identified:
 
@@ -299,13 +320,15 @@ All 85 common schedule IDs contained identical saved interleaving records.
 
 Four selected schedules were independently tested five times each using PDS replay.
 
-| Schedule | Assertion-Failure Reproductions | Attempts | Observed Rate |
-|---|---:|---:|---:|
-| 47 | 5 | 5 | 100% |
-| 80 | 5 | 5 | 100% |
-| 222 | 0 | 5 | 0% |
-| 349 | 0 | 5 | 0% |
-| Total | 10 | 20 | 50% |
+```text
+Schedule   Assertion-Failure Reproductions   Attempts   Observed Rate
+--------   -------------------------------   --------   -------------
+47                                       5          5            100%
+80                                       5          5            100%
+222                                      0          5              0%
+349                                      0          5              0%
+Total                                   10         20             50%
+```
 
 Schedules 47 and 80 reproduced the assertion failure in all five attempts.
 
@@ -471,11 +494,14 @@ workloads with controlled total work.
 
 ### Individual Contributions
 
-| Team Member | Student ID | Recorded Contribution |
-|---|---|---|
-| Li Mengya | 1240035896 | RQ2 experimental work and result documentation |
-| Jiao Yuhan | 1240023651 | RQ3 runtime experiments and result documentation |
-| Lin Mengyao | 1240020457 | RQ1 repeated benchmark experiments, repository documentation, and result organization |
+```text
+Team Member   Student ID   Recorded Contribution
+-----------   ----------   ------------------------------------------------
+Li Mengya     1240035896   RQ2 experimental work and result documentation
+Jiao Yuhan    1240023651   RQ3 runtime experiments and result documentation
+Lin Mengyao   1240020457   RQ1 repeated benchmark experiments, repository
+                           documentation, and result organization
+```
 
 The table summarizes the main contributions recorded in the
 repository. It does not claim to be an exhaustive record of
