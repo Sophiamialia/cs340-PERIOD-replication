@@ -2,6 +2,17 @@
 
 A three-member group project for CS340 Operating Systems, Academic Year 2026–2027.
 
+## Experiment index
+
+| Work | Recorded scope | Contributor | Results and evidence |
+|---|---|---|---|
+| RQ1: Schedule exploration | PERIOD and SerialCompat on `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad` | Lin Mengyao | [RQ1 results and trial logs](formal-results/WSL2/RQ1/README.md) |
+| RQ2: Bug detection | Ten trials per method on `reorder_3_bad`, `reorder_4_bad`, and `reorder_5_bad` | Li Mengya | [RQ2 results and raw archives](formal-results/RQ2/README.md) |
+| RQ3: Runtime overhead | Native and PERIOD timings on nine synthetic benchmarks. Native, IPB, IDB, and PCT timings on two benchmarks in a separate SCTBench VM. | Jiao Yuhan | [RQ3 timings, environments, and raw archives](formal-results/RQ3/README.md) |
+| Extension: Shared counter | 2, 4, and 8 workers, with three trials per setting | Jiao Yuhan | [Extension source, results, and raw logs](period-extension/README.md) |
+
+The [earlier `reorder_4_bad` schedule and replay records](formal-results/reorder_4/reproduction-summary.md) are archived separately. The [RQ1 documentation](formal-results/WSL2/RQ1/README.md#9-earlier-recorded-experiment-reorder_4_bad) explains which earlier summary values could be verified against the raw logs.
+
 ## 1. Selected Paper
 
 **Controlled Concurrency Testing via Periodical Scheduling**
@@ -39,7 +50,7 @@ The repository now contains several experimental result sets:
 
 - RQ1: PERIOD and SerialCompat repeated experiments on `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad`.
 - RQ2: Bug-detection comparisons involving PERIOD, SerialCompat, and Native execution.
-- RQ3: Runtime-overhead measurements on `reorder_5_bad` and `reorder_10_bad`.
+- RQ3: Native/PERIOD timings on nine synthetic benchmarks, plus Native/IPB/IDB/PCT timings for two benchmarks in a separate SCTBench environment.
 - Additional `CS.reorder_4_bad` baseline and replay experiments.
 
 The following sections preserve the earlier `CS.reorder_4_bad` experiment records as historical experimental evidence. They should not be confused with the newer RQ1-RQ3 result sets.
@@ -65,25 +76,27 @@ Detailed results: `formal-results/WSL2/RQ1/README.md`.
 
 ### RQ2 — Bug Detection Comparison
 
-RQ2 contains two separately documented experiment sets on `reorder_3_bad` and `reorder_4_bad`:
+RQ2 contains early and later experiment sets:
 
-- Three-trial PERIOD-versus-Native experiments.
-- Ten-trial comparisons involving PERIOD, SerialCompat, and Native.
+- Early three-trial PERIOD-versus-Native experiments on `reorder_3_bad` and `reorder_4_bad`.
+- Later ten-trial comparisons of PERIOD, SerialCompat, and Native on `reorder_3_bad`, `reorder_4_bad`, and `reorder_5_bad`.
 
-In the ten-trial comparison, PERIOD and SerialCompat detected the target assertion failure in all ten trials on both benchmarks. Native did not observe the target failure within 1,000 executions per benchmark. This is a bounded experimental observation, not proof that Native can never expose the failure.
+On `reorder_3_bad` and `reorder_4_bad`, PERIOD and SerialCompat detected the target assertion failure in all ten trials. Native recorded no target failure in 1,000 executions per benchmark. On `reorder_5_bad`, PERIOD detected the failure within the first 100 executions in all ten trials. SerialCompat and Native recorded none within the same budget. With a longer search, SerialCompat detected the failure in all ten trials.
 
 The two experiment sets use their documented configurations and should not be merged as if they were identical experiments.
 
-See `formal-results/RQ2/README.md` for configurations and archived results.
+See the [RQ2 results](formal-results/RQ2/README.md) for configurations and raw logs.
 
 ### RQ3 — Runtime Overhead
+
+The table shows the initial two-benchmark Native/PERIOD measurements.
 
 | Benchmark | Native mean (ms) | PERIOD mean (ms) | PERIOD / Native |
 |---|---:|---:|---:|
 | reorder_5_bad | 6.648 | 17.957 | 2.701x |
 | reorder_10_bad | 4.562 | 15.557 | 3.410x |
 
-Each mean is based on 30 subprocess timings. The timing scope and limitations are documented in `formal-results/RQ3/README.md`.
+Each mean is based on 30 subprocess timings. The [RQ3 results and archive index](formal-results/RQ3/README.md) also links seven additional Native/PERIOD benchmark runs, one `reorder_10_bad` repeat, and two SCTBench archives containing Native, IPB, IDB, and PCT measurements. Each environment has its own Native measurements and timing scope.
 
 ### Controlled Extension — Worker Count
 
@@ -400,10 +413,10 @@ PERIOD, but they do not constitute a complete reproduction of the
 original paper.
 
 1. **Partial benchmark coverage:** RQ1 covers three selected
-   benchmarks, RQ2 covers two selected benchmarks, and RQ3
-   measures runtime overhead on two selected benchmarks.
-   The full benchmark set in the original paper has not been
-   reproduced.
+   benchmarks and RQ2 covers three selected benchmarks. RQ3
+   contains Native/PERIOD timings on nine synthetic benchmarks
+   and Native/IPB/IDB/PCT timings on two benchmarks in a separate environment.
+   Full coverage of the paper's benchmarks and methods remains open.
 
 2. **SerialCompat implementation:** SerialCompat is an adapted
    compatibility implementation rather than an unmodified
