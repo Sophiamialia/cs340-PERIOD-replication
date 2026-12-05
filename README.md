@@ -11,7 +11,11 @@ We reproduced selected experiments across all three research questions in the PE
 - **RQ3: Runtime overhead** (Jiao Yuhan). Native and PERIOD timings on nine synthetic benchmarks. Native, IPB, IDB, and PCT timings on two benchmarks in a separate SCTBench VM. [RQ3 timings, environments, and raw archives](formal-results/RQ3/README.md)
 - **Extension: Shared counter** (Jiao Yuhan). 2, 4, and 8 workers, with three trials per setting. [Extension source, results, and raw logs](period-extension/README.md)
 
-## Quick start: reproduce `reorder_4_bad`
+## Quick start: validate RQ1, RQ2, and RQ3
+
+These checks use two representative benchmarks. Run the [controlled-scheduling check](#step-1-controlled-scheduling-on-reorder_4_bad) on `reorder_4_bad`, then run the [Native and timing checks](#step-2-native-and-timing-checks-on-reorder_4_bad-and-reorder_5_bad) on `reorder_4_bad` and `reorder_5_bad`.
+
+### Step 1: Controlled scheduling on `reorder_4_bad`
 
 Use an x86-64 Ubuntu machine or VM. The archived trials used Ubuntu 22.04.1 under WSL2, kernel `5.10.16.3-microsoft-standard-WSL2`, and Docker `29.1.3`. The image below pins the original artifact, which contains Ubuntu 18.04.5, Python 3.6.9, and Clang 10.0.0. PERIOD uses the guest kernel. See the [environment record](environment-container.txt) and the [upstream Docker instructions](https://github.com/wcventure/PERIOD#running-on-docker).
 
@@ -50,7 +54,9 @@ The source in the recorded image was PERIOD commit [`b6f72a7`](https://github.co
 
 Look for the environment, build, and two runner logs in `reproduction-output/`. The three archived trials each found the first assertion failure at schedule 9 for PERIOD and schedule 47 for SerialCompat, with 100 and 384 schedules respectively. Execution took about 2–6 seconds for PERIOD and 10–29 seconds for SerialCompat in the recorded environment, excluding setup and build. Check the [Paper vs. Ours comparison](formal-results/reorder_4/trials/paper-vs-ours.md) and the [six trial records](formal-results/reorder_4/trials/trial-results.csv) when interpreting differences.
 
-See the [fresh-container validation](formal-results/validation/clean-container-validation.md) for the build and results from RQ1, the RQ2 Native check, and the RQ3 timing check. The page includes the commands and links to the original validation logs.
+### Step 2: Native and timing checks on `reorder_4_bad` and `reorder_5_bad`
+
+From the same checkout and terminal, follow the [fresh-container commands](formal-results/validation/clean-container-validation.md#repeat-the-checks). They run 100 Native attempts on `reorder_4_bad` for RQ2 and collect ten timings each for Native and PERIOD on `reorder_5_bad` for RQ3. The [validation results and raw logs](formal-results/validation/clean-container-validation.md) document both checks and the controlled runs from Step 1.
 
 ## 1. Selected Paper
 

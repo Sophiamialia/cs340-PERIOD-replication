@@ -12,7 +12,7 @@ These are representative checks. The formal runs and results remain in the [RQ1]
 
 ## Repeat the checks
 
-Run the [root quick start](../../README.md#quick-start-reproduce-reorder_4_bad) to build and run the RQ1 workload. From the same checkout and Ubuntu terminal, use the pinned `image` value from the quick start and start another fresh container for the remaining checks:
+Run [Step 1 of the quick start](../../README.md#step-1-controlled-scheduling-on-reorder_4_bad) to build and run the RQ1 workload. From the same checkout and Ubuntu terminal, use the pinned `image` value from the quick start and start another fresh container for the remaining checks:
 
 ```bash
 mkdir -p reproduction-output/rq2-rq3
