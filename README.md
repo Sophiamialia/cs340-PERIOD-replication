@@ -76,7 +76,7 @@ This repository documents our replication experiments. The original PERIOD tool 
 | Full Name | Student ID | GitHub Username | Recorded Contribution |
 |---|---|---|---|
 | Li Mengya | 1240035896 | Sophiamialia | RQ2 experiments |
-| Jiao Yuhan | 1240023651 | jiaoyuhan060208 | RQ3 runtime experiments |
+| Jiao Yuhan | 1240023651 | jiaoyuhan060208 | RQ3 runtime experiments and shared-counter extension |
 | Lin Mengyao | 1240020457 | lynn060104 | RQ1 repeated benchmark experiments |
 
 The table summarizes contributions documented in the repository.
@@ -426,7 +426,12 @@ formal-results/
 │       ├── reorder_5/
 │       └── reorder_10/
 ├── RQ2/
-│   └── README.md and experiment archives
+│   ├── README.md
+│   ├── rq2-reorder3-results.GlycQJ.tar.gz
+│   ├── rq2-results.XT5SKx.tar.gz
+│   ├── rq2-reorder3-4-ten-trials.TiDBkI.tar.gz
+│   ├── rq2-reorder5-ten-trials.nffwvi.tar.gz
+│   └── rq2-reorder10-ten-trials.1TfDzW.tar.gz
 ├── RQ3/
 │   ├── README.md
 │   ├── batch-1/
@@ -524,7 +529,7 @@ workloads with controlled total work.
 | Team Member | Student ID | Recorded Contribution |
 |---|---|---|
 | Li Mengya | 1240035896 | RQ2 experimental work and result documentation |
-| Jiao Yuhan | 1240023651 | RQ3 runtime experiments and result documentation |
+| Jiao Yuhan | 1240023651 | RQ3 runtime experiments, shared-counter extension, and result documentation |
 | Lin Mengyao | 1240020457 | RQ1 repeated benchmark experiments, repository documentation, and result organization |
 
 The table summarizes the main contributions recorded in the
