@@ -5,7 +5,7 @@ A three-member group project for CS340 Operating Systems, Academic Year 2026–2
 ## Experiment index
 
 - **RQ1: Schedule exploration** (Lin Mengyao). PERIOD and SerialCompat on `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad`. [RQ1 results and trial logs](formal-results/WSL2/RQ1/README.md)
-- **RQ2: Bug detection** (Li Mengya). Ten trials per method on `reorder_3_bad`, `reorder_4_bad`, and `reorder_5_bad`. [RQ2 results and raw archives](formal-results/RQ2/README.md)
+- **RQ2: Bug detection** (Li Mengya). Ten trials per method on `reorder_3_bad`, `reorder_4_bad`, and `reorder_5_bad`，reorder_10_bad. [RQ2 results and raw archives](formal-results/RQ2/README.md)
 - **RQ3: Runtime overhead** (Jiao Yuhan). Native and PERIOD timings on nine synthetic benchmarks. Native, IPB, IDB, and PCT timings on two benchmarks in a separate SCTBench VM. [RQ3 timings, environments, and raw archives](formal-results/RQ3/README.md)
 - **Extension: Shared counter** (Jiao Yuhan). 2, 4, and 8 workers, with three trials per setting. [Extension source, results, and raw logs](period-extension/README.md)
 
