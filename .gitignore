@@ -20,3 +20,6 @@ Thumbs.db
 *.tmp
 *.swp
 *.swo
+
+# Outputs from the README quick start
+/reproduction-output/

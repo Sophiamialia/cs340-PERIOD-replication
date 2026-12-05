@@ -5,11 +5,52 @@ A three-member group project for CS340 Operating Systems, Academic Year 2026–2
 ## Experiment index
 
 - **RQ1: Schedule exploration** (Lin Mengyao). PERIOD and SerialCompat on `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad`. [RQ1 results and trial logs](formal-results/WSL2/RQ1/README.md)
-- **RQ2: Bug detection** (Li Mengya). Ten trials per method on `reorder_3_bad`, `reorder_4_bad`, and `reorder_5_bad`，reorder_10_bad. [RQ2 results and raw archives](formal-results/RQ2/README.md)
+- **RQ2: Bug detection** (Li Mengya). Ten trials per method on `reorder_3_bad`, `reorder_4_bad`, `reorder_5_bad`, and `reorder_10_bad`. [RQ2 results and raw archives](formal-results/RQ2/README.md)
 - **RQ3: Runtime overhead** (Jiao Yuhan). Native and PERIOD timings on nine synthetic benchmarks. Native, IPB, IDB, and PCT timings on two benchmarks in a separate SCTBench VM. [RQ3 timings, environments, and raw archives](formal-results/RQ3/README.md)
 - **Extension: Shared counter** (Jiao Yuhan). 2, 4, and 8 workers, with three trials per setting. [Extension source, results, and raw logs](period-extension/README.md)
 
 The [experiment records](experiment-records/README.md) document the `reorder_4_bad` trials and smoke checks. The [earlier replay results](formal-results/reorder_4/reproduction-summary.md) and [RQ1 verification notes](formal-results/WSL2/RQ1/README.md#9-earlier-recorded-experiment-reorder_4_bad) explain how these records relate to the current results.
+
+## Quick start: reproduce `reorder_4_bad`
+
+Use an x86-64 Ubuntu machine or VM. The archived trials used Ubuntu 22.04.1 under WSL2, kernel `5.10.16.3-microsoft-standard-WSL2`, and Docker `29.1.3`. The image below pins the original artifact, which contains Ubuntu 18.04.5, Python 3.6.9, and Clang 10.0.0. PERIOD uses the guest kernel. See the [environment record](environment-container.txt) and the [upstream Docker instructions](https://github.com/wcventure/PERIOD#running-on-docker).
+
+If Git and Docker are missing on Ubuntu, install them with `sudo apt update && sudo apt install -y git docker.io`. From an Ubuntu shell, run:
+
+```bash
+git clone https://github.com/Sophiamialia/cs340-PERIOD-replication.git
+cd cs340-PERIOD-replication
+mkdir -p reproduction-output
+image=wcventure/period@sha256:8f47d8b9148f2db579627842026e722d0f205ddeab13e70ee41a8df3dbd59fbc
+sudo docker pull "$image"
+{ grep "^PRETTY_NAME=" /etc/os-release; sudo docker version --format "{{.Server.Version}}"; printf "%s\n" "$image"; git rev-parse HEAD; } > reproduction-output/vm-and-image.log
+sudo docker run --rm --privileged \
+  --mount "type=bind,src=$PWD,dst=/replication,readonly" \
+  --mount "type=bind,src=$PWD/reproduction-output,dst=/results" \
+  "$image" bash -c '
+    set -euo pipefail
+    root=${ROOT_DIR:-/workdir/PERIOD}
+    export ROOT_DIR="$root"
+    commit=b6f72a7b06d01ffa7114b640312873ec2578a5ea
+    test "$(git -C "$root" rev-parse HEAD)" = "$commit"
+    git -C "$root" checkout "$commit" -- evaluation/CS/reorder_4
+    { grep "^PRETTY_NAME=" /etc/os-release; uname -r; clang --version; python3 --version; git -C "$root" rev-parse HEAD; } | tee /results/environment.log
+    cd "$root/evaluation/CS/reorder_4"
+    bash ./build.sh 2>&1 | tee /results/build.log
+    test -x ./reorder_4_bad
+    cp /replication/run_SerialCompat.py "$root/tool/DBDS/run_SerialCompat.py"
+    python3 -u "$root/tool/DBDS/run_PDS.py" -y -d 3 -t 5 -f 10000 ./reorder_4_bad \
+      2>&1 | tee /results/period.log
+    python3 -u "$root/tool/DBDS/run_SerialCompat.py" -y -d 3 -t 5 -f 10000 ./reorder_4_bad \
+      2>&1 | tee /results/serialcompat.log
+  '
+```
+
+The source in the recorded image was PERIOD commit [`b6f72a7`](https://github.com/wcventure/PERIOD/commit/b6f72a7b06d01ffa7114b640312873ec2578a5ea). The steps build one synthetic benchmark from the image and add [`run_SerialCompat.py`](run_SerialCompat.py) beside the upstream runner. The [compatibility patch](serial-compat.patch) records the Python shared-memory changes. Use a disposable Linux VM for the privileged container, as in the upstream setup.
+
+Look for the environment, build, and two runner logs in `reproduction-output/`. The three archived trials each found the first assertion failure at schedule 9 for PERIOD and schedule 47 for SerialCompat, with 100 and 384 schedules respectively. Execution took about 2–6 seconds for PERIOD and 10–29 seconds for SerialCompat in the recorded environment, excluding setup and build. Check the [Paper vs. Ours comparison](experiment-records/reorder_4/paper-vs-ours.md) and the [six trial records](experiment-records/reorder_4/trial-results.csv) when interpreting differences.
+
+See the [fresh-container validation](experiment-records/clean-container-validation.md) for the build and results from RQ1, the RQ2 Native check, and the RQ3 timing check. The page includes the commands and links to the original validation logs.
 
 ## 1. Selected Paper
 
@@ -77,9 +118,9 @@ Detailed results: `formal-results/WSL2/RQ1/README.md`.
 RQ2 contains early and later experiment sets:
 
 - Early three-trial PERIOD-versus-Native experiments on `reorder_3_bad` and `reorder_4_bad`.
-- Later ten-trial comparisons of PERIOD, SerialCompat, and Native on `reorder_3_bad`, `reorder_4_bad`, and `reorder_5_bad`.
+- Later ten-trial comparisons of PERIOD, SerialCompat, and Native on `reorder_3_bad`, `reorder_4_bad`, `reorder_5_bad`, and `reorder_10_bad`.
 
-On `reorder_3_bad` and `reorder_4_bad`, PERIOD and SerialCompat detected the target assertion failure in all ten trials. Native recorded no target failure in 1,000 executions per benchmark. On `reorder_5_bad`, PERIOD detected the failure within the first 100 executions in all ten trials. SerialCompat and Native recorded none within the same budget. With a longer search, SerialCompat detected the failure in all ten trials.
+Within the shared attempt limit (27 for `reorder_3_bad`, 100 for the other three benchmarks), PERIOD detected the target assertion failure on all four benchmarks in 10/10 trials each. SerialCompat recorded 10/10 on `reorder_3_bad` and `reorder_4_bad`, and 0/10 on `reorder_5_bad` and `reorder_10_bad`. Native recorded 0/10 on all four benchmarks. In the full runs, SerialCompat recorded 10/10 detections on `reorder_5_bad` and 0/10 on `reorder_10_bad` within the 10,000-schedule limit.
 
 The two experiment sets use their documented configurations and should not be merged as if they were identical experiments.
 
@@ -254,6 +295,10 @@ However, the two implementations explored different numbers of schedules and use
 
 ## 7. Comparison with the Original Paper
 
+![Paper and replication schedule counts for reorder_4_bad](figures/reorder4-paper-vs-ours.svg)
+
+**Figure 1.** Schedule counts for `reorder_4_bad` from the paper's Table 2 and our three trials per method. Both counts had a sample standard deviation of zero in our trials. Run `python3 scripts/plot_reorder4.py` to regenerate the figure from the [trial CSV](experiment-records/reorder_4/trial-results.csv).
+
 The paper reports the following results for `CS.reorder_4_bad` in Table 2.
 
 | Metric | PERIOD Paper | PERIOD Ours | Serial Paper | Serial Compatibility Ours |
@@ -405,7 +450,7 @@ PERIOD, but they do not constitute a complete reproduction of the
 original paper.
 
 1. **Partial benchmark coverage:** RQ1 covers three selected
-   benchmarks and RQ2 covers three selected benchmarks. RQ3
+   benchmarks and RQ2 covers four selected benchmarks. RQ3
    contains Native/PERIOD timings on nine synthetic benchmarks
    and Native/IPB/IDB/PCT timings on two benchmarks in a separate environment.
    Full coverage of the paper's benchmarks and methods remains open.
@@ -489,8 +534,7 @@ AI assistance was used for:
 - Debugging and compatibility adaptation support.
 - Analysis and organization of experimental results.
 - Documentation drafting, review, and formatting.
-
-
+- Drafting the quick-start instructions, the RQ2/RQ3 validation script, and the script for Figure 1.
 
 All team members remain responsible for the correctness,
 reproducibility, and final submission of the project.
