@@ -490,9 +490,7 @@ AI assistance was used for:
 - Analysis and organization of experimental results.
 - Documentation drafting, review, and formatting.
 
-AI-generated suggestions are not treated as experimental evidence.
-Experimental commands, code changes, and reported results must
-be reviewed and validated by the team members.
+
 
 All team members remain responsible for the correctness,
 reproducibility, and final submission of the project.
