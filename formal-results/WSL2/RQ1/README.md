@@ -72,13 +72,13 @@ The exploration count is measured in rounds.
 | SerialCompat | 2 | 217.68045 | 0 | 0 | 10001 |
 | SerialCompat | 3 | 170.84402 | 0 | 0 | 10001 |
 
-The exploration count is measured in rounds. SerialCompat reached the recorded 10001-round limit in all three trials without recording an error. This means **no error was detected within the configured exploration limit**; it does not establish that the benchmark contains no bug.
+The tables retain the raw `Round` value printed by the runner. In all three `reorder_10_bad` SerialCompat trials, `test 10001: End Testing!` was the end marker. Each trial executed 10,000 schedules and recorded no target assertion failure within that budget.
 
 ## 5. Preliminary Comparison
 
 - **reorder_3_bad:** SerialCompat completed the recorded exploration slightly faster on average (3.61690 s versus 5.86939 s) and reported more errors (9.33 versus 6.00).
 - **reorder_5_bad:** PERIOD completed the recorded exploration substantially faster on average (12.10516 s versus 325.96280 s). The recorded mean error counts were 20.00 for PERIOD and 814.33 for SerialCompat.
-- **reorder_10_bad:** PERIOD completed its recorded exploration faster on average (121.28842 s versus 204.13847 s) and reported 89.67 errors on average. SerialCompat reached 10001 rounds in each trial without reporting an error.
+- **reorder_10_bad:** PERIOD completed its recorded exploration faster on average (121.28842 s versus 204.13847 s) and reported 89.67 errors on average. SerialCompat completed 10,000 schedules in each trial without reporting an error.
 
 These observations describe the current experimental runs only. In particular, raw error counts should not be interpreted as a direct measure of relative effectiveness unless the explored search spaces and counting definitions are equivalent. The exploration-count units also differ between `reorder_3_bad` and the other two benchmarks.
 
@@ -103,7 +103,7 @@ The current three-benchmark RQ1 results are summarized in `trial-results.csv`, `
 1. Only the three benchmarks listed in this README are summarized here; this is not a claim that every benchmark in the original paper has been reproduced.
 2. The exploration-count units are not uniform across all benchmark/method combinations.
 3. The number of recorded errors depends on the search space actually explored and the implementation's counting/output conventions.
-4. For `reorder_10_bad`, SerialCompat reached the 10001-round limit without reporting an error; further investigation would be needed before drawing conclusions about bug absence or comparative detection capability.
+4. For `reorder_10_bad`, SerialCompat completed 10,000 schedules in each trial without reporting an error. Any conclusion about detection beyond that budget would require further evidence.
 5. Three independent trials provide an initial repeatability check but are not sufficient to characterize all sources of experimental variability.
 
 ## 8. Status

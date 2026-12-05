@@ -437,7 +437,12 @@ formal-results/
 │   ├── batch-1/
 │   ├── batch-2/
 │   ├── batch-3/
-│   └── reorder_10_bad/
+│   ├── pin-2.12-linux-6.8.png
+│   ├── reorder_10_bad/
+│   ├── rq3-figure7-results.9MOrBe.tar.gz
+│   ├── rq3-reorder10-formal-20261205-062543.tar.gz
+│   ├── rq3-reorder5-formal-20261205-052101.tar.gz
+│   └── summary.txt
 ├── reorder_4/
 │   ├── baselines/
 │   ├── replay/

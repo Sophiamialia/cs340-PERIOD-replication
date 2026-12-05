@@ -25,3 +25,13 @@ sudo docker run --rm --privileged \
 The [script](../../scripts/validate-rq2-rq3.sh) puts the compiled Native executable in the container and saves its attempt number and exit status. It applies the recorded timing patch to a separate PERIOD runner beside the original so the runner can import its companion modules. `rq3-timing-check.csv` reports wall-clock time from process launch through collection of the process output. Expect 100 Native attempts for RQ2 and ten rows per mode for RQ3. The observed times and failure counts can vary with the environment.
 
 The archive preserves two failed setup attempts for context. `build.log` records the initial build from a partial source tree. `rq3-period-check.log` records the attempt to run the timing script from `/tmp`. Use the corresponding `*-retry.log` files for the successful runs.
+
+## README walkthrough on 6 December 2026
+
+Jiao Yuhan ran both Quick Start steps from a fresh checkout of commit `37d97d3` using the pinned PERIOD image. The VM could not connect directly to GitHub, so the checkout was created from a Git bundle and its commit was verified before running.
+
+- RQ1: PERIOD completed 100 schedules with 12 error interleavings. SerialCompat completed 384 schedules with 79 error interleavings. Both recorded zero timeouts.
+- RQ2: All 100 Native attempts exited with status 0.
+- RQ3: Native and PERIOD each recorded ten completed timings with exit status 0.
+
+[Download the build, environment, and run logs](readme-validation-37d97d3.tar.gz).
