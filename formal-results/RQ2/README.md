@@ -1,58 +1,57 @@
-# RQ2 — Bug Detection Comparison on Selected SCTBench Benchmarks
 
-We compared PERIOD with Native execution on one SCTBench benchmark in the same VirtualBox and Docker environment. Each method had three trials, with a budget of 100 test executions per trial and a five-second timeout per execution. PERIOD's initialization dry run was excluded from the test budget.
+# RQ2 — Bug Detection on Selected SCTBench Benchmarks
 
-| Method | Trials that detected the target assertion failure | First detection in each trial | Timeouts by trial |
-|---|---:|---|---|
-| PERIOD | 3/3 | 9, 9, 9 | 1, 0, 0 |
-| Native | 0/3 | Not observed in any trial | 0, 0, 0 |
+**Contributor** · 李梦雅（1240035896）
 
-Native completed all 300 attempts with normal exits. Under this benchmark and test budget, PERIOD detected the target assertion failure in all three trials, while Native did not observe it.
+We completed ten trials per method on four SCTBench benchmarks: `reorder_3_bad`, `reorder_4_bad`, `reorder_5_bad`, and `reorder_10_bad`. PERIOD detected the target assertion failure in all ten trials on each benchmark. Under the same per-benchmark attempt limit, SerialCompat detected it on `reorder_3_bad` and `reorder_4_bad`, and Native did not observe it on any of the four benchmarks.
 
-The raw PERIOD logs, Native per-attempt logs, and result tables are in [the RQ2 archive](rq2-results.XT5SKx.tar.gz).
+## Experimental setup
 
-## `CS.reorder_3_bad`
+- **Environment** — Ubuntu running in VirtualBox, with the PERIOD tool in a Docker container.
+- **Methods** — PERIOD, SerialCompat (our compatibility-adapted serial scheduler), and Native (ordinary OS scheduling).
+- **Budgets** — PERIOD and SerialCompat used a schedule limit of 10,000 per trial and search depth 3. Native ran 100 times per trial. Each test had a five-second timeout. Scheduler initialization runs are outside the numbered test counts.
+- **Outcome** — A trial counts as a detection if at least one test reports the target assertion failure. Timeouts are counted separately.
 
-We ran three trials per method in the same VirtualBox and Docker environment, with a limit of 100 test executions per trial and a five-second timeout per execution.
+## Detection under a shared attempt limit
 
-| Method | Executions per trial | Trials detecting the target assertion failure | First detection by trial | Timeouts |
-|---|---:|---:|---|---:|
-| PERIOD | 27 | 3/3 | 6, 6, 6 | 0 |
-| Native | 100 | 0/3 | Not observed | 0 |
+For each benchmark, we compare the same number of attempts across all three methods. `reorder_3_bad` uses the first 27 attempts because PERIOD completed 27 schedules per trial. The other benchmarks use the first 100 attempts. Each cell shows how many of the ten trials detected the target failure within that window.
 
-Native also did not observe the target assertion failure in the first 27 attempts of any trial. The [three-thread experiment archive](rq2-reorder3-results.GlycQJ.tar.gz) contains the build log, PERIOD logs, and per-attempt Native records.
+| Benchmark | Attempts per trial compared | PERIOD | SerialCompat | Native |
+| --- | ---: | ---: | ---: | ---: |
+| `reorder_3_bad` | 27 | 10/10 | 10/10 | 0/10 |
+| `reorder_4_bad` | 100 | 10/10 | 10/10 | 0/10 |
+| `reorder_5_bad` | 100 | 10/10 | 0/10 | 0/10 |
+| `reorder_10_bad` | 100 | 10/10 | 0/10 | 0/10 |
 
-## Ten-trial comparison on `reorder_3_bad` and `reorder_4_bad`
+## Full-run results
 
-We ran ten trials per method on each benchmark. PERIOD and SerialCompat detected the target assertion failure in all ten trials on both benchmarks. PERIOD first detected it at execution 6 on `reorder_3_bad` and execution 9 on `reorder_4_bad` in every trial. Native did not observe the target failure in 1,000 executions per benchmark.
+First detection is the 1-based schedule index. Native completed 100 attempts per trial on each benchmark and recorded zero target failures and zero timeouts in 1,000 attempts per benchmark.
 
-PERIOD and SerialCompat used a limit of 10,000 schedules per trial. Native used 100 executions per trial. Each test execution had a five-second timeout.
+| Benchmark | PERIOD attempts per trial | PERIOD first detection | SerialCompat attempts per trial | SerialCompat first detection | Timeouts across ten trials (PERIOD / SerialCompat) |
+| --- | ---: | --- | ---: | --- | ---: |
+| `reorder_3_bad` | 27 | 6 in all 10 trials | 30 | 8 once and 10 nine times | 0 / 0 |
+| `reorder_4_bad` | 100 | 9 in all 10 trials | 384 | 47 eight times, 48 and 52 once each | 0 / 0 |
+| `reorder_5_bad` | 225 | 12 nine times and 17 once | 5,040 | 283 seven times, 165, 272, and 284 once each | 0 / 7 |
+| `reorder_10_bad` | 2,350 | 27 in all 10 trials | 10,000 | Not observed in any trial | 6 / 21 |
 
-The [ten-trial archive](rq2-reorder3-4-ten-trials.TiDBkI.tar.gz) contains the per-trial CSV summaries and raw logs for all three methods.
+SerialCompat detected the failure in all ten full trials of `reorder_5_bad`, with its earliest detection at schedule 165. On `reorder_10_bad`, SerialCompat reached the 10,000-schedule limit in every trial. Its raw logs show `Round = 10001` because `test 10001: End Testing!` is the end-of-run marker. The table counts the 10,000 schedule entries with a schedule payload.
 
-## Ten-trial comparison on `reorder_5_bad`
+## Scope and run notes
 
-| Method | Executions per trial | Trials detecting the target failure within the first 100 executions | Trials detecting it across the full run | First detection | Total timeouts |
-|---|---:|---:|---:|---|---:|
-| PERIOD | 225 | 10/10 | 10/10 | 12 in nine trials, 17 in one | 0 |
-| SerialCompat | 5,040 | 0/10 | 10/10 | 283 in seven trials, 165, 272, and 284 once each | 7 |
-| Native | 100 | 0/10 | 0/10 | Not observed | 0 |
+- The comparison covers four selected SCTBench benchmarks and three methods in our environment. A shared attempt limit compares detection within a fixed number of tests. It does not equalize elapsed time or the distribution of schedules tested.
+- On `reorder_5_bad`, SerialCompat trials 9 and 10 ran after a VM reboot with the same recorded kernel version (`7.0.0-44-generic`). The `reorder_10_bad` SerialCompat batch resumed after container interruptions. Only completed trials enter the tables.
 
-SerialCompat trials 9 and 10 ran after a VM reboot under the same Linux kernel version (`7.0.0-44-generic`). The [five-thread archive](rq2-reorder5-ten-trials.nffwvi.tar.gz) contains the raw logs, Native result tables, build log, and restart record.
+## Evidence
 
-### `reorder_10_bad` — Ten-trial comparison
+| Benchmark | Ten-trial archive |
+| --- | --- |
+| `reorder_3_bad` and `reorder_4_bad` | [Raw logs and per-trial summaries](rq2-reorder3-4-ten-trials.TiDBkI.tar.gz) |
+| `reorder_5_bad` | [Raw logs, Native results, build log, and restart record](rq2-reorder5-ten-trials.nffwvi.tar.gz) |
+| `reorder_10_bad` | [Raw logs, Native results, build log, and resume log](rq2-reorder10-ten-trials.1TfDzW.tar.gz) |
 
-We ran ten trials per method in the PERIOD Docker container on an Ubuntu VirtualBox guest.
+### Earlier three-trial comparisons
 
-| Method | Test attempts per trial | Trials detecting the target assertion failure within the first 100 attempts | First detection | Total timeouts across ten trials |
-| --- | ---: | ---: | --- | ---: |
-| PERIOD | 2,350 | 10/10 | Schedule 27 in every trial | 6 |
-| SerialCompat | 10,000 | 0/10 | Not observed within 10,000 schedules per trial | 21 |
-| Native | 100 | 0/10 | Not observed within 100 executions per trial | 0 |
+The earlier PERIOD-versus-Native batches are archived separately from the ten-trial results. In those batches, PERIOD detected the target assertion failure in 3/3 trials on each benchmark, first at schedule 6 for `reorder_3_bad` and schedule 9 for `reorder_4_bad`. Native recorded 0/3 detecting trials on each benchmark.
 
-The first 100 attempts provide a common comparison window. SerialCompat also did not observe the target assertion failure in its full 10,000-schedule budget. Its raw logs report `Round = 10001` because `test 10001: End Testing!` marks the end of the run. The CSV records both the raw round counter and the actual number of scheduled attempts.
-
-The SerialCompat batch resumed after container interruptions. The results include ten completed trials.
-
-- [Per-trial summary CSV](rq2-reorder10-trial-summary.csv)
-- [Raw logs archive](rq2-reorder10-ten-trials.1TfDzW.tar.gz)
+- [`reorder_3_bad` three-trial logs](rq2-reorder3-results.GlycQJ.tar.gz)
+- [`reorder_4_bad` three-trial logs](rq2-results.XT5SKx.tar.gz)
