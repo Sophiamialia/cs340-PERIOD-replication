@@ -124,12 +124,13 @@ An earlier version of this README contained a separate three-trial
 summary for `reorder_4_bad`. Its recorded aggregate values could not
 be reconciled with the currently archived raw logs.
 
-The currently verified three-trial records are maintained separately
-in the repository root:
+The initial three-trial comparison has its own [setup and trial notes](../../reorder_4/trials/README-trial.md):
 
-- [`reorder_4_bad` trial results](../../../experiment-records/reorder_4/trial-results.csv)
-- [`reorder_4_bad` trial summary](../../../experiment-records/reorder_4/trial-summary.csv)
-- [The six PERIOD and SerialCompat run logs](../../../experiment-records/reorder_4/)
+- [`reorder_4_bad` trial results](../../reorder_4/trials/trial-results.csv)
+- [`reorder_4_bad` trial summary](../../reorder_4/trials/trial-summary.csv)
+- [The six PERIOD and SerialCompat run logs](../../reorder_4/trials/)
+
+The six trial logs are also available in the [PERIOD](../../PERIOD/) and [SerialCompat](../../SerialCompat/) result directories. Each pair of copies has identical contents and represents the same run. See the [replay summary](../../reorder_4/reproduction-summary.md) for the separate replay experiments.
 
 The archived PERIOD logs report 12 error interleavings in each trial.
 The SerialCompat logs report 85, 87, and 90 error interleavings,

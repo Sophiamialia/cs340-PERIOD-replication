@@ -4,7 +4,7 @@ Contributor: Li Mengya (李梦雅)
 Experiment date: 2026-11-13
 Status: Initial pilot and subsequent repeated trials are archived.
 The tables in this document describe the initial pilot (Trial 01).
-Two subsequent trials per method are recorded in the root-level
+Two subsequent trials per method are recorded in the local
 trial-results.csv and the corresponding archived run logs.
 
 ## Benchmark and source
@@ -80,11 +80,11 @@ Its requested size was 24300 bytes; the existing segment was
 24008 bytes. The old and current runners also use different
 array element widths and offsets.
 
-[`run_SerialCompat.py`](../../run_SerialCompat.py) preserves the old runner's scheduling logic,
+[`run_SerialCompat.py`](../../../run_SerialCompat.py) preserves the old runner's scheduling logic,
 while copying three shared-memory helper functions from
 run_PDS.py and changing four array declarations to c_uint16.
 The original runner was not overwritten.
-Changes are preserved in [`serial-compat.patch`](../../serial-compat.patch).
+Changes are preserved in [`serial-compat.patch`](../../../serial-compat.patch).
 
 This is an adapted serial implementation, not an unmodified
 execution of the paper's original Serial artifact.

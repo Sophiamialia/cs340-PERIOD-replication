@@ -8,7 +8,7 @@ from xml.etree.ElementTree import Element, SubElement, ElementTree
 
 def main():
     root = Path(__file__).resolve().parents[1]
-    records = root / "experiment-records" / "reorder_4"
+    records = root / "formal-results" / "reorder_4" / "trials"
     with (records / "trial-results.csv").open(encoding="utf-8", newline="") as file:
         trials = list(csv.DictReader(file))
     methods = ["PERIOD", "Serial Compatibility"]

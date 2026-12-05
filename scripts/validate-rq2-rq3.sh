@@ -25,7 +25,7 @@ clang -g -O0 -pthread reorder_5_bad.c -o ./reorder_5_bad_native
 
 dbds="$ROOT_DIR/tool/DBDS"
 timed_runner="$dbds/run_PDS_timed_check.py"
-archive=/replication/experiment-records/rq123-clean-container-validation.tar.gz
+archive=/replication/formal-results/validation/rq123-clean-container-validation.tar.gz
 tar -xOzf "$archive" logs/rq3-timing.patch | patch --batch -o "$timed_runner" "$dbds/run_PDS.py"
 
 python3 - <<'PY'
