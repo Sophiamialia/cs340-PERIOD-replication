@@ -2,6 +2,8 @@
 
 A three-member group project for CS340 Operating Systems, Academic Year 2026–2027.
 
+We reproduced selected experiments across all three research questions in the PERIOD paper and ran a separate worker-count extension. The index below lists the scope, contributors, and evidence for each part.
+
 ## Experiment index
 
 - **RQ1: Schedule exploration** (Lin Mengyao). PERIOD and SerialCompat on `reorder_3_bad`, `reorder_5_bad`, and `reorder_10_bad`. [RQ1 results and trial logs](formal-results/WSL2/RQ1/README.md)
@@ -111,6 +113,10 @@ The RQ1 archive contains 18 run logs and 18 corresponding summary files. Explora
 
 Detailed results: `formal-results/WSL2/RQ1/README.md`.
 
+![RQ1 example comparing schedule counts for reorder_4_bad](figures/reorder4-paper-vs-ours.svg)
+
+**Figure 1 — RQ1.** The `reorder_4_bad` comparison is one example from the schedule-exploration work. It uses the paper's Table 2 and three recorded trials per method. Both counts had a sample standard deviation of zero in our trials. See the [detailed paper comparison](formal-results/reorder_4/trials/paper-vs-ours.md) and the [trial CSV](formal-results/reorder_4/trials/trial-results.csv). Regenerate with `python3 scripts/plot_reorder4.py`.
+
 ### RQ2 — Bug Detection Comparison
 
 RQ2 contains early and later experiment sets:
@@ -124,6 +130,10 @@ The two experiment sets use their documented configurations and should not be me
 
 See the [RQ2 results](formal-results/RQ2/README.md) for configurations and raw logs.
 
+![RQ2 detection counts for four benchmarks and three methods](figures/rq2-detection.svg)
+
+**Figure 2 — RQ2.** The number of trials with a target assertion failure within the same attempt limit per benchmark. See the [RQ2 comparison and primary logs](formal-results/RQ2/README.md#detection-under-a-shared-attempt-limit).
+
 ### RQ3 — Runtime Overhead
 
 The table shows the initial two-benchmark Native/PERIOD measurements.
@@ -134,6 +144,10 @@ The table shows the initial two-benchmark Native/PERIOD measurements.
 | reorder_10_bad | 4.562 | 15.557 | 3.410x |
 
 Each mean is based on 30 subprocess timings. The [RQ3 results and archive index](formal-results/RQ3/README.md) also links seven additional Native/PERIOD benchmark runs, one `reorder_10_bad` repeat, and two SCTBench archives containing Native, IPB, IDB, and PCT measurements. Each environment has its own Native measurements and timing scope.
+
+![RQ3 mean Native and PERIOD execution time for two benchmarks in the Ubuntu guest](figures/rq3-runtime.svg)
+
+**Figure 3 — RQ3.** The chart shows the two initial Ubuntu Native/PERIOD measurements. See the [RQ3 archive index](formal-results/RQ3/README.md#result-archives) for the expanded Ubuntu timings and the separate SCTBench results. Regenerate Figures 2 and 3 with `python3 scripts/plot_rq2_rq3.py`.
 
 ### Controlled Extension — Worker Count
 
@@ -292,10 +306,6 @@ PERIOD detected the first error earlier and completed the configured search in l
 However, the two implementations explored different numbers of schedules and use different period-bound translations. Therefore, these measurements should not be interpreted as a fully controlled performance comparison.
 
 ## 7. Comparison with the Original Paper
-
-![Paper and replication schedule counts for reorder_4_bad](figures/reorder4-paper-vs-ours.svg)
-
-**Figure 1.** Schedule counts for `reorder_4_bad` from the paper's Table 2 and our three trials per method. Both counts had a sample standard deviation of zero in our trials. Run `python3 scripts/plot_reorder4.py` to regenerate the figure from the [trial CSV](formal-results/reorder_4/trials/trial-results.csv).
 
 The paper reports the following results for `CS.reorder_4_bad` in Table 2.
 
@@ -525,7 +535,7 @@ AI assistance was used for:
 - Debugging and compatibility adaptation support.
 - Analysis and organization of experimental results.
 - Documentation drafting, review, and formatting.
-- Drafting the quick-start instructions, the RQ2/RQ3 validation script, and the script for Figure 1.
+- Drafting the quick-start instructions, the RQ2/RQ3 validation script, and the figure-generation scripts.
 
 All team members remain responsible for the correctness,
 reproducibility, and final submission of the project.
